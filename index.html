@@ -170,7 +170,7 @@ const DROP_URL='https://godsaccess.com/pages/the-drop';
 const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const tag=(u,where,what)=>u+(u.includes('?')?'&':'?')+'utm_source=gods_access_world&utm_medium=game&utm_campaign='+where+'&utm_content='+slug(what);
 let WHERE='home';
-const LINKS={academy:[ACADEMY_URL,'See the courses'],check:[DROP_URL,'Join the drop list'],drop:[DROP_URL,'Join the drop list']};
+const LINKS={academy:[ACADEMY_URL,'See the courses'],check:[DROP_URL,'Join the drop list'],drop:[DROP_URL,'Join the drop list'],purpose:['https://godsaccess.com/products/uncover-your-purpose-workbook','Get the workbook']};
 const ctaCard=(t,d,k='academy')=>`<a class="cta" href="${tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener"><span><b>${t}</b><small>${d}</small></span><span class="go">${LINKS[k][1]}</span></a>`;
 const softLink=(t,k='drop')=>`<a class="soft" href="${tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener">${t}</a>`;
 const DESIGNS=[{id:'check',name:'Jesus Wrote the Check',img:'assets/d_check.png'},{id:'spoiled',name:'God Spoiled Me',img:'assets/d_spoiled.png'},{id:'gotta',name:'Gotta Go Through God',img:'assets/d_gotta.png'}];
@@ -894,7 +894,7 @@ function purpose(){const sc={E:0,T:0,N:0,C:0,B:0,K:0};let q=0,last='';
   setTimeout(()=>{$('#prs').classList.add('open');$('#prseal').style.display='none';$('#prtip').style.display='none'},350);
   setTimeout(()=>{$('#end').innerHTML=`<div class="verse">${P.v[0]}<small>${P.v[1]} · +5 keys</small></div>
    <div class="verse" style="font-size:16px;font-style:normal;font-family:Poppins,sans-serif">This is just a taste, Queen. Your <b>full purpose reading</b> is inside <b>Uncover Your Purpose</b>: your second purpose type, your gifts, who you're called to, your purpose statement and a 30-day plan to live it.</div>
-   ${ctaCard('Uncover Your Purpose','The interactive workbook: 8 steps to who you were called to be','academy')}
+   ${ctaCard('Uncover Your Purpose','The interactive workbook: 8 steps to who you were called to be','purpose')}
    ${shareBtn('My purpose type',P.n,P.l)}
    <button class="btn" data-act="replay" data-g="purpose">Take it again</button>${backBtn()}`;$('#end').scrollIntoView({behavior:'smooth',block:'start'})},1500)};
  ask()}
