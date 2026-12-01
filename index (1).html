@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>God's Access World</title>
+<meta name="theme-color" content="#321827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GA World">
+<link rel="manifest" href="manifest.json">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: glam, playful big-sister faith energy
+   IDEA: a jewel-box game console in plum velvet and gold, her real photos as the world
+   PICTURE: her photo scenes large at the top of every screen; real tee designs in the games
+   COLOUR and TYPE: royal plum, champagne gold, signature pink, pearl; Cormorant + Pinyon + Poppins
+   LAYOUT: one framed stage, HUD on top, picture then controls, phone-first */
+:root{color-scheme:dark;--plum:#321827;--wine:#4A1D36;--ink:#171416;--gold:#C8A24E;--gold2:#E9CF8A;--pink:#E83D91;--blush:#F7C6DE;--pearl:#F3E9DC;--green:#3E8E6B;--red:#C2304A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#5a2340,var(--plum) 45%,var(--ink));color:var(--pearl);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 36px}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brand{flex:1;font:600 22px/1 'Cormorant Garamond',serif;color:var(--gold2);background:none;border:0;text-align:left;padding:0;cursor:pointer}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid var(--gold);border-radius:999px;padding:6px 12px;font-weight:600;color:var(--gold2);font-size:14px}
+.stage{border:2px solid var(--gold);border-radius:26px;background:linear-gradient(180deg,rgba(74,29,54,.9),rgba(23,20,22,.96));box-shadow:0 30px 60px -30px #000,inset 0 0 0 6px rgba(200,162,78,.12);padding:16px 14px 18px;overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;color:#FBF3E6;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,46px);text-align:center}h2{font-size:clamp(26px,6vw,34px);text-align:center}h3{font-size:22px}
+.script{font-family:'Pinyon Script',cursive;color:var(--pink);font-size:clamp(24px,6vw,32px);text-align:center;line-height:1.1}
+.sub{text-align:center;color:var(--blush);margin:6px 0 12px;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:600 15px Poppins,sans-serif;letter-spacing:.04em;box-shadow:0 0 0 3px rgba(200,162,78,.55);cursor:pointer;margin-top:10px;text-decoration:none;padding:0 16px;text-align:center}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn.green{background:var(--green)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.coverbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -20px #000}.coverbtn img{display:block;width:100%;height:auto}
+.hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:6px}
+.hero img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(232,61,145,.25)}
+.cards{display:grid;gap:10px;margin-top:12px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--gold);border-radius:18px;background:rgba(255,255,255,.04);color:var(--pearl);padding:10px;cursor:pointer;font:inherit}
+.card.big{background:linear-gradient(135deg,rgba(232,61,145,.35),rgba(200,162,78,.15))}
+.card .ic{flex:0 0 64px;height:64px;border-radius:14px;overflow:hidden;background:#151214;display:grid;place-items:center}
+.card .ic img{width:100%;height:100%;object-fit:cover}
+.card small{display:block;color:var(--blush);font-size:13px;line-height:1.35}
+.coll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.coll div{aspect-ratio:1;border-radius:12px;background:#151214;border:1px solid rgba(200,162,78,.5);display:grid;place-items:center;padding:6px;font-size:11px;color:rgba(243,233,220,.6);text-align:center}
+.coll img{max-width:100%;max-height:100%}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:16px}
+.scene{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid var(--gold);aspect-ratio:4/5;background:#000}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .cap{position:absolute;inset:auto 0 0 0;padding:60px 14px 14px;background:linear-gradient(transparent,rgba(23,14,20,.92));font:500 16px/1.45 Poppins,sans-serif}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 2px}
+.meter{font-size:12px;color:var(--gold2)}.meter i{display:block;height:7px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:3px}
+.meter i b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .5s}
+.note{border-left:3px solid var(--gold);background:rgba(0,0,0,.25);border-radius:0 12px 12px 0;padding:10px 12px;margin-top:10px;font:italic 500 18px/1.35 'Cormorant Garamond',serif;color:#FBF3E6}
+.verse{border:1px solid var(--gold);border-radius:16px;padding:14px;margin-top:12px;text-align:center;font:italic 500 19px/1.35 'Cormorant Garamond',serif;color:#FBF3E6;background:rgba(0,0,0,.2)}
+.verse small{display:block;font:600 12px Poppins,sans-serif;font-style:normal;letter-spacing:.12em;color:var(--gold);margin-top:6px;text-transform:uppercase}
+/* rhinestone studio */
+.tee{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:1/1;touch-action:manipulation}
+.tee svg.shape{position:absolute;inset:0;width:100%;height:100%}
+.tee .art{position:absolute;left:24%;right:24%;top:28%;height:38%;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.tee .art img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s}
+.tee.revealed .art img{opacity:1}
+.tee canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s}
+.tee.revealed canvas{opacity:.35}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(255,255,255,.04);color:var(--pearl);font:500 14px Poppins,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.bar{height:10px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .3s}
+/* rush */
+.rushtop{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--gold2)}
+.ticket{background:var(--pearl);color:var(--plum);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;margin:10px 0;min-height:104px}
+.ticket .th{flex:0 0 96px;height:80px;border-radius:10px;background:#151214;display:grid;place-items:center;padding:6px}
+.ticket .th img{max-width:100%;max-height:100%}
+.ticket strong{font:600 21px/1.1 'Cormorant Garamond',serif;display:block}
+.ticket small{color:#8a4a6a}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bin{border:1.5px solid var(--gold);border-radius:14px;background:#151214;padding:8px;cursor:pointer;aspect-ratio:1;display:grid;place-items:center}
+.bin img{max-width:100%;max-height:100%}
+.bin.bad{animation:shake .35s}.bin.good{box-shadow:0 0 0 3px var(--green)}
+.boxrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.boxrow .box{flex:0 0 74px;height:56px;border-radius:8px;background:var(--pink);display:grid;place-items:center;font:600 11px Poppins;color:#fff;position:relative}
+.boxrow .box.full:after{content:"";position:absolute;inset:-4px;border:2px solid var(--gold2);border-radius:10px}
+.boxrow .btn{margin:0}
+.msg{min-height:22px;text-align:center;color:var(--gold2);font-size:14px;margin-top:8px}
+/* runner + match */
+.cv{display:block;width:100%;max-width:400px;margin:0 auto;aspect-ratio:3/4;border-radius:18px;border:1.5px solid var(--gold);background:#1d1219;touch-action:none}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,380px);margin:10px auto 0;padding:8px;border-radius:16px;background:rgba(0,0,0,.3);border:1.5px solid var(--gold);touch-action:manipulation}
+.tile{aspect-ratio:1;border-radius:10px;border:0;background:rgba(255,255,255,.06);padding:3px;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.tile svg{width:86%;height:86%}
+.tile.sel{background:rgba(232,61,145,.45);transform:scale(1.08)}
+.tile.pop{animation:popt .3s}
+@keyframes popt{0%{transform:scale(1.25)}100%{transform:none}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.in{animation:fadein .45s ease}
+.cta{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(232,61,145,.28),rgba(200,162,78,.18));border:1.5px solid var(--gold);color:var(--pearl);text-decoration:none}
+.cta b{display:block;font:600 20px/1.1 'Cormorant Garamond',serif;color:#FBF3E6}.cta small{color:var(--blush);font-size:13px}
+.cta .go{margin-left:auto;flex:none;background:var(--pink);color:#fff;border-radius:999px;padding:10px 14px;font:600 13px Poppins;box-shadow:0 0 0 2px rgba(200,162,78,.6)}
+.soft{display:block;text-align:center;margin-top:12px;color:var(--gold2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.wyr{display:grid;gap:10px;margin-top:10px}
+.wyr button{min-height:76px;border-radius:18px;border:1.5px solid var(--gold);background:rgba(255,255,255,.05);color:#FBF3E6;font:600 21px/1.2 'Cormorant Garamond',serif;padding:12px 16px;cursor:pointer}
+.wyr .or{text-align:center;font:italic 500 20px 'Pinyon Script',cursive;color:var(--pink);font-family:'Pinyon Script',cursive}
+.qn{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(23,14,20,.85);display:grid;place-items:center;padding:16px;overflow:auto}
+.mbox{max-width:420px;width:100%;text-align:center}.mbox img{width:100%;max-height:70vh;object-fit:contain;border-radius:16px;border:2px solid #C8A24E;-webkit-touch-callout:default;user-select:auto}
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.today button{border:1.5px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,rgba(232,61,145,.3),rgba(50,24,39,.6));color:var(--pearl);padding:10px 6px;cursor:pointer;font:600 13px Poppins,sans-serif;min-height:74px}
+.today button span{display:block;font-size:24px;margin-bottom:2px}
+.fine{font-size:12px;color:rgba(243,233,220,.7);text-align:center;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.in,.tile.pop,.bin.bad{animation:none}}
+.ftwall{position:relative;height:440px;border-radius:18px;overflow:hidden;border:2px solid var(--gold);margin-top:10px;
+ background:radial-gradient(circle at 10% 16%,rgba(255,190,90,.5),transparent 13%),radial-gradient(circle at 90% 16%,rgba(255,190,90,.5),transparent 13%),linear-gradient(180deg,transparent 40%,rgba(18,4,12,.65)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23240a17' stroke-width='3' opacity='.55'%3E%3Cpath d='M0 1.5h96M0 49.5h96M48 1.5v48M0 49.5v48M96 49.5v48'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#7a2a52,#45152f 60%,#2a0b1c)}
+.ftsc{position:absolute;top:30px;font-size:30px;filter:drop-shadow(0 0 12px #ffbe5a)}.ftsc.l{left:22px}.ftsc.r{right:22px}
+.ftarch{position:absolute;left:50%;top:18px;width:270px;height:350px;transform:translateX(-50%);border:3px solid rgba(233,207,138,.55);border-bottom:0;border-radius:140px 140px 0 0;box-shadow:inset 0 0 40px rgba(232,61,145,.25)}
+.ftcard{position:absolute;left:50%;top:48px;width:224px;height:290px;margin-left:-112px;perspective:900px;cursor:pointer}
+.ftf{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;
+ border:3px solid #E9CF8A;box-shadow:0 0 0 5px rgba(232,61,145,.35),0 14px 30px rgba(0,0,0,.5),inset 0 0 0 6px rgba(233,207,138,.18)}
+.ftback{background:radial-gradient(circle at 50% 40%,#9b2c63,#4a1530);color:#E9CF8A}.ftback span{font-size:56px;line-height:1}.ftback b{font:600 64px 'Cormorant Garamond',serif;color:#ff8cc6;text-shadow:0 0 16px #E83D91}
+.ftfront{background:linear-gradient(180deg,#fff8ec,#f6e3cf);color:#3a1028;transform:rotateY(180deg)}
+.ftfront small{font:600 11px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a0782a}
+.ftfront p{font:600 23px/1.22 'Cormorant Garamond',serif;margin:12px 0}.ftfront em{font:italic 500 15px 'Cormorant Garamond',serif;color:#9b2c63}
+.ftcard.flip .ftback{transform:rotateY(-180deg)}.ftcard.flip .ftfront{transform:rotateY(0)}
+.ftcard.thunk{animation:ftthunk .35s}@keyframes ftthunk{30%{transform:translateY(-8px) rotate(-2deg)}60%{transform:translateY(3px) rotate(1deg)}}
+.ftcard.hit .ftfront{box-shadow:0 0 0 5px rgba(232,61,145,.6),0 0 40px rgba(232,61,145,.8)}
+.ftcard.kept.good .ftfront{box-shadow:0 0 0 5px rgba(60,200,120,.6),0 0 40px rgba(60,200,120,.7)}
+.ftcard.bad .ftfront{filter:saturate(.7)}
+.ftdart{position:absolute;left:50%;bottom:16px;transform:translate(-50%,0);transition:none;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.ftdart.fly{transition:transform .38s cubic-bezier(.2,.7,.3,1)}
+.fttime{position:absolute;left:16px;right:16px;bottom:8px;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.fttime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#E83D91,#E9CF8A)}
+.ftbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ftbtns .btn{margin:0;font-size:14px}.ftgreen{background:#2f8f5b!important}
+.ftverd{border-radius:16px;padding:14px;margin-top:12px;text-align:center;background:rgba(0,0,0,.25);border:1.5px solid var(--gold)}
+.ftverd.ok{border-color:#E9CF8A}.ftverd.no{border-color:#ff8cc6}.ftverd b{display:block;font:600 22px 'Cormorant Garamond',serif;color:#FBF3E6}.ftverd span{display:block;color:#F7C6DE;font-size:15px;margin-top:6px;line-height:1.4}.ftverd small{display:block;color:#E9CF8A;margin-top:6px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud"><button class="brand" id="home">God's Access World</button><div class="pill" aria-label="Access keys"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="none" stroke="#E9CF8A" stroke-width="2.4"/><path d="M11 12h11M18 12v4M21 12v3" stroke="#E9CF8A" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keys">0</span></div></div>
+  <main class="stage" id="stage"></main>
+  <p class="fine">Playable preview · the God's Access world is a vision in progress ✨ · designs shown are God's Access originals</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s), stage=$('#stage');
+/* Links: 1 courses, 2 Jesus Wrote the Check, 3 drop list */
+const ACADEMY_URL='https://godsaccess.com/collections/gods-access-academy';
+const CHECK_URL='https://godsaccess.com/collections/jesus-wrote-the-check';
+const DROP_URL='https://godsaccess.com/pages/the-drop';
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const tag=(u,where,what)=>u+(u.includes('?')?'&':'?')+'utm_source=gods_access_world&utm_medium=game&utm_campaign='+where+'&utm_content='+slug(what);
+let WHERE='home';
+const LINKS={academy:[ACADEMY_URL,'See the courses'],check:[DROP_URL,'Join the drop list'],drop:[DROP_URL,'Join the drop list']};
+const ctaCard=(t,d,k='academy')=>`<a class="cta" href="${tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener"><span><b>${t}</b><small>${d}</small></span><span class="go">${LINKS[k][1]}</span></a>`;
+const softLink=(t,k='drop')=>`<a class="soft" href="${tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener">${t}</a>`;
+const DESIGNS=[{id:'check',name:'Jesus Wrote the Check',img:'assets/d_check.png'},{id:'spoiled',name:'God Spoiled Me',img:'assets/d_spoiled.png'},{id:'gotta',name:'Gotta Go Through God',img:'assets/d_gotta.png'}];
+const store={get(k,d){try{const v=localStorage.getItem('ga_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ga_'+k,JSON.stringify(v))}catch(e){}}};
+const G={keys:store.get('keys',0),owned:store.get('owned',[]),meters:{worth:50,peace:50,vision:50},step:0,ret:null};
+const keysEl=$('#keys');keysEl.textContent=G.keys;
+let addKeys=n=>{G.keys+=n;keysEl.textContent=G.keys;store.set('keys',G.keys)};
+const own=id=>{if(!G.owned.includes(id)){G.owned.push(id);store.set('owned',G.owned)}};
+let stopFn=null;
+function show(html){if(stopFn){stopFn();stopFn=null}stage.innerHTML=`<div class="in">${html}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+const backBtn=()=>G.ret?`<button class="btn" data-act="ret">Continue the story</button>`:`<button class="btn ghost" data-act="home">Back to the map</button>`;
+
+/* ===== HOME ===== */
+const GAMES=[
+ {id:'story',t:'Her Kingdom Story',d:'Live her day: pull up, bling the tees, ship Drop One, guard your peace.',img:'assets/truck.jpg',big:1},
+ {id:'studio',t:'Rhinestone Studio',d:'Place real-looking stones and reveal the design underneath.',img:'assets/d_spoiled.png'},
+ {id:'rush',t:'Drop Day Rush',d:'Orders are flooding in. Match the tee, pack it, ship it.',img:'assets/warehouse.jpg'},
+ {id:'runner',t:'Guard Your Access Run',d:'Catch keys and green flags. Dodge the drama.',img:'assets/face.png'},
+ {id:'match',t:'Access Match',d:'Match crowns, hearts and keys to unlock a tee.',img:null},
+ {id:'wyr',t:'Would You Rather?',d:'Pray first or scroll first? Quick, honest, fun.',img:'assets/patio.jpg'},
+ {id:'lockdrop',t:'Lock & Key Drop',d:'Land keys on locks, stack and clear, fill the Drop One meter.',img:null,ic:6},
+ {id:'keyquest',t:'Key Quest',d:'Collect the keys, dodge Drama and Gossip, grab a prayer shield.',img:'assets/face.png'},
+ {id:'hiddenworth',t:'Hidden Worth',d:'A word search of worth, faith and favor. Three levels.',img:null,ic:'W'},
+ {id:'crown',t:'Crown Reveal',d:'A new word every day. Keep your crown jewels, unlock a declaration.',img:null,ic:'C'},
+ {id:'worthcards',t:'Worth Cards',d:'Flip the cards and match each word to what it means.',img:null,ic:'W2'},
+ {id:'micmoment',t:'Mic Moment',d:'Step up to the mic and speak your truth out loud.',img:null,ic:'M'},
+ {id:'reflect',t:'Pull a Card',d:'Reflect, find a way through, and choose your next step.',img:null,ic:'R'},
+ {id:'flagtoss',t:'Flag Toss',d:'Red flag or green flag? Throw the dart and catch it early.',img:null,ic:'F'}];
+function home(){WHERE='home';G.ret=null;show(`<button class="coverbtn" data-go="story" aria-label="God's Access World: tap to play"><img src="assets/cover.jpg" alt="God's Access World cover: tap to play"></button>
+ ${G.dailyBonus?`<div class="note" style="font-size:17px">🔥 Day ${store.get('streak',1)} streak! +${G.dailyBonus} bonus keys for coming back.</div>`:''}
+ <div class="today"><button data-go="spin"><span>🎡</span>Daily Spin</button><button data-go="boutique"><span>🛍️</span>Boutique</button><button data-go="rewards"><span>🎁</span>Rewards</button></div>
+ <div class="note" style="font-size:16px">⭐ Today's featured game: <b>${(GAMES.find(g=>g.id===FEATURED)||{}).t}</b>, earn 2× keys! It changes every day.</div>
+ <div class="cards">${GAMES.map(g=>`<button class="card${g.big?' big':''}" data-go="${g.id}" ${g.id===FEATURED?'style="box-shadow:0 0 0 3px #E9CF8A,0 0 24px rgba(233,207,138,.6)"':''}><span class="ic">${g.img?`<img src="${g.img}" alt="">`:g.ic===6?dtile(6):typeof g.ic==='string'?`<span style="font:600 30px Cormorant Garamond,serif;color:#E9CF8A">${({C:'♛',W:'W',W2:'✦',M:'🎤',R:'❦',F:'🎯'})[g.ic]}</span>`:tile(0)}</span><span><h3>${g.id===FEATURED?'⭐ ':''}${g.t}</h3><small>${g.d}</small></span></button>`).join('')}</div>
+ <div class="lbl">Your Drop One collection</div><div class="coll">${DESIGNS.map(d=>G.owned.includes(d.id)?`<div><img src="${d.img}" alt="${d.name}"></div>`:`<div>Locked<br>Play to unlock</div>`).join('')}</div><div class="lbl">Go deeper</div>${ctaCard('God\'s Access Academy','Interactive faith workbooks: Guard Your Access, Healed Not Hardened and more','academy')}${ctaCard('Real rhinestone tees are on the way','Drop One is still being made by hand. Join the drop list to be first.','check')}`)}
+
+/* ===== STORY ===== */
+const SC=[
+ {img:'selfie',t:"Good morning, Queen. Today's the day you start building Drop One. Before the world gets a piece of you…",ch:[['Pray first, then plan the day',{peace:15,vision:10},'Good choice. When God gets your first minutes, the rest of the day falls in line.'],['Scroll everyone else\'s highlight reel',{peace:-10,worth:-10},'Comparison steals your morning. Your lane is your lane.']]},
+ {img:'truck',t:"You pull up in the all-black truck. Your phone buzzes: an old friend who only calls when she needs something.",ch:[['Give her your whole morning',{peace:-15},'Love her, but you don\'t owe anyone access to your purpose.'],['Send love, keep your morning',{peace:15,worth:10},'That\'s a boundary with grace. Clear is kind.']],game:['runner','Now drive to the warehouse and dodge the distractions on the way.']},
+ {img:'warehouse',t:"The shelves are stocked and the lights are glowing. Time to bling the very first tee by hand.",ch:[['Let\'s make it sparkle',{vision:10},'Every stone placed on purpose. Just like you.']],game:['studio','Place the stones, then reveal the design.']},
+ {img:'boutique',t:"You posted one picture and the orders started flooding in. Drop Day is HERE.",ch:[['Pack every order with love',{worth:10,vision:10},'Pink boxes, thank-you cards, done right.']],game:['rush','Match each order to the right tee, then ship it before time runs out.']},
+ {img:'patio',t:"Break time. You sit with your iced tea and think about what's next for God's Access.",ch:[['Write the vision down',{vision:15},'"Write the vision, and make it plain." Habakkuk 2:2'],['Wonder if you\'re good enough',{worth:-10},'You were chosen before you were ready. Keep going.']],game:['match','Plan the next drop: match three to unlock it.']}
+];
+function meters(){const m=G.meters;return `<div class="meters">${['worth','peace','vision'].map(k=>`<div class="meter">${k[0].toUpperCase()+k.slice(1)}<i><b style="width:${Math.max(4,Math.min(100,m[k]))}%"></b></i></div>`).join('')}</div>`}
+function story(){const s=SC[G.step];if(!s)return ending();
+ show(`<div class="scene"><img src="assets/${s.img}.jpg" alt=""><div class="cap">${s.t}</div></div>${meters()}
+ ${s.ch.map((c,i)=>`<button class="btn${i?' ghost':''}" data-ch="${i}">${c[0]}</button>`).join('')}`)}
+function choose(i){const s=SC[G.step],c=s.ch[i];for(const k in c[1])G.meters[k]=Math.max(0,Math.min(100,G.meters[k]+c[1][k]));
+ show(`<div class="scene"><img src="assets/${s.img}.jpg" alt=""><div class="cap">${s.t}</div></div>${meters()}<div class="note">${c[2]}</div>
+ ${s.game?`<p class="sub" style="margin-top:12px">${s.game[1]}</p><button class="btn" data-play="${s.game[0]}">Play</button>`:`<button class="btn" data-act="next">Continue</button>`}`)}
+function ending(){WHERE='story';const m=G.meters,avg=Math.round((m.worth+m.peace+m.vision)/3);addKeys(5);
+ show(`<h2>You built your kingdom</h2><div class="script">the vision is coming to life</div>
+ <div class="scene" style="aspect-ratio:1/1;margin-top:10px">${castle()}</div>${meters()}
+ <p class="sub">Your kingdom score: ${avg}. ${avg>=70?'You protected your peace and kept your eyes on the vision.':'Every queen has hard days. Keep choosing you.'}</p>
+ <div class="verse">"Keep thy heart with all diligence; for out of it are the issues of life."<small>Proverbs 4:23</small></div>
+ ${ctaCard('Keep building your kingdom','God\'s Access Academy workbooks, made for this season','academy')}${ctaCard('Rhinestone Drop One is coming','Real rhinestone faith tees, still in process. Join the drop list.','check')}
+ <button class="btn ghost" data-act="home">Back to the map</button>`)}
+const castle=()=>`<svg viewBox="0 0 320 320" style="width:100%;height:100%"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3a7a"/><stop offset="1" stop-color="#f2a6c8"/></linearGradient></defs><rect width="320" height="320" fill="url(#sky)"/>
+<g fill="#fff">${[[30,40],[80,24],[250,34],[290,70],[200,18],[130,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>
+<ellipse cx="60" cy="270" rx="90" ry="30" fill="#fbd3e4"/><ellipse cx="270" cy="276" rx="90" ry="28" fill="#fbd3e4"/>
+<rect x="90" y="150" width="140" height="110" fill="#4A1D36"/><rect x="66" y="126" width="36" height="134" fill="#5a2340"/><rect x="218" y="126" width="36" height="134" fill="#5a2340"/><rect x="138" y="104" width="44" height="156" fill="#5a2340"/>
+<path d="M62 126l22-34 22 34zM214 126l22-34 22 34zM134 104l26-44 26 44z" fill="#E83D91"/><path d="M150 60l4-9 6 6 6-6 4 9z" fill="#C8A24E"/>
+<path d="M144 260v-38a16 16 0 0 1 32 0v38z" fill="#C8A24E"/><path d="M160 232a6 6 0 0 1 6 6c0 5-6 7-6 11 0-4-6-6-6-11a6 6 0 0 1 6-6z" fill="#E83D91"/>
+<text x="160" y="300" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="22" fill="#4A1D36" letter-spacing="3">GOD'S ACCESS</text></svg>`;
+
+/* ===== RHINESTONE STUDIO ===== */
+function studio(){let di=Math.floor(Math.random()*3),col='#E83D91',stones=[],NEED=30;
+ const render=()=>{show(`<h2>Rhinestone Studio</h2><p class="sub">Every Drop One tee will be blinged by hand. Place 30 stones on this mystery tee to reveal which design you got.</p>
+  <div class="tee" id="tee"><svg class="shape" viewBox="0 0 100 100"><path d="M30 8 10 20l8 16 9-5v62h46V31l9 5 8-16-20-12c-4 6-11 9-20 9s-16-3-20-9z" fill="#151214" stroke="#C8A24E" stroke-width=".6"/><path d="M38 9q12 9 24 0" fill="none" stroke="#2b2427" stroke-width="2"/></svg>
+  <div class="art"><img src="${DESIGNS[di].img}" alt=""></div><canvas id="cv"></canvas></div>
+  <div class="row">${[['#E83D91','Pink'],['#E9CF8A','Gold'],['#F3F6FF','Crystal']].map(([c,n])=>`<button class="chip${c===col?' on':''}" data-col="${c}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('')}</div>
+  <div class="bar"><b id="prog" style="width:0"></b></div><div class="msg" id="msg">${stones.length}/${NEED} stones</div>
+  <button class="btn" id="reveal" disabled style="opacity:.5">Reveal the design</button>${backBtn()}`);
+  const cv=$('#cv'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+  const draw=()=>{x.clearRect(0,0,r.width,r.height);for(const s of stones){const g=x.createRadialGradient(s.x-2,s.y-2,1,s.x,s.y,7);g.addColorStop(0,'#fff');g.addColorStop(.35,s.c);g.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=g;x.beginPath();x.arc(s.x,s.y,6.5,0,7);x.fill()}
+   $('#prog').style.width=Math.min(100,stones.length/NEED*100)+'%';say(`${stones.length}/${NEED} stones`);const b=$('#reveal');if(stones.length>=NEED){b.disabled=false;b.style.opacity=1}};
+  draw();
+  cv.addEventListener('pointerdown',e=>{const bx=cv.getBoundingClientRect(),px=e.clientX-bx.left,py=e.clientY-bx.top;if(px<bx.width*.2||px>bx.width*.8||py<bx.height*.25||py>bx.height*.9)return;stones.push({x:px,y:py,c:col});draw()});
+  $('#reveal').onclick=()=>{$('#tee').classList.add('revealed');const d=DESIGNS[di];const isNew=!G.owned.includes(d.id);own(d.id);addKeys(5);say(`Your mystery tee: "${d.name}"! ${isNew?'Added to your collection.':'Blinged again.'} +5 keys`);$('#reveal').insertAdjacentHTML('afterend',d.id==='check'?softLink('The real rhinestone version is in the works · join the drop list →'):softLink('Want this one with real rhinestones? Join the drop list →'));$('#reveal').insertAdjacentHTML('afterend','<button class="btn" id="again">Bling another mystery tee</button>');$('#again').onclick=()=>{di=Math.floor(Math.random()*3);stones=[];render()};$('#reveal').remove()};
+  stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{di=+b.dataset.d;stones=[];render()});
+  stage.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{col=b.dataset.col;stage.querySelectorAll('[data-col]').forEach(z=>z.classList.toggle('on',z===b))});
+ };render()}
+
+/* ===== DROP DAY RUSH ===== */
+const NAMES=['Tasha','Monique','Kiara','Brittany','Jasmine','Aaliyah','Destiny','Shay','Nia','Imani','Keisha','Tiana'];
+const CITIES=['Atlanta','Houston','Jacksonville','Dallas','Charlotte','Memphis','Detroit','Chicago','Tampa','DC'];
+function rush(){let t=40,score=0,streak=0,order=null,packed=false;
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const next=()=>{order={d:Math.floor(Math.random()*3),who:pick(NAMES),city:pick(CITIES)};packed=false;paint()};
+ show(`<h2>Drop Day Rush</h2><div class="rushtop"><span id="time">⏱ 40s</span><span id="score">Shipped: 0</span><span id="streak"></span></div>
+  <div class="ticket" id="ticket"></div><div class="bins">${DESIGNS.map((d,i)=>`<button class="bin" data-b="${i}" aria-label="${d.name}"><img src="${d.img}" alt=""></button>`).join('')}</div>
+  <div class="boxrow"><div class="box" id="box">empty</div><button class="btn green" id="ship">Ship it</button></div><div class="msg" id="msg">Tap the tee that matches the order.</div><div id="end"></div>`);
+ const paint=()=>{const d=DESIGNS[order.d];$('#ticket').innerHTML=`<div class="th"><img src="${d.img}" alt=""></div><div><small>New order · ${order.city}</small><strong>${order.who} wants "${d.name}"</strong></div>`;$('#box').textContent=packed?'packed':'empty';$('#box').classList.toggle('full',packed)};
+ next();
+ stage.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(t<=0||packed)return;if(+b.dataset.b===order.d){packed=true;b.classList.add('good');setTimeout(()=>b.classList.remove('good'),250);paint();say('Packed! Now ship it.')}else{t=Math.max(0,t-2);streak=0;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');say('Wrong tee, sis. −2 seconds')}});
+ $('#ship').onclick=()=>{if(t<=0)return;if(!packed){say('Pack the right tee first.');return}streak++;score++;if(streak%3===0){t+=3;say(`${streak} in a row! +3 seconds`)}else say(`Shipped to ${order.who}!`);$('#score').textContent='Shipped: '+score;$('#streak').textContent=streak>1?'🔥 x'+streak:'';next()};
+ const iv=setInterval(()=>{t--;$('#time').textContent='⏱ '+Math.max(0,t)+'s';if(t<=0){clearInterval(iv);const k=Math.max(1,score);addKeys(k);if(score>=8)own(DESIGNS[score%3].id);
+  $('#end').innerHTML=`<div class="verse">${score} orders shipped! +${k} keys${score>=8?'<br>Drop Day legend: a new tee unlocked.':''}<small>Ship 8+ to unlock a tee</small></div>${ctaCard('Want the real thing?','Real rhinestone tees are still in process. Join the drop list to get first dibs.','check')}<button class="btn" data-act="replay" data-g="rush">Play again</button>${backBtn()}`}},1000);
+ stopFn=()=>clearInterval(iv)}
+
+/* ===== RUNNER ===== */
+const FACE=new Image();FACE.src='assets/face.png';
+function runner(){const rb=store.get('runBoard',[]);show(`<h2>Guard Your Access Run</h2>${rb.length?`<div class="qn">Your best: ${rb[0].s}</div>`:''}<p class="sub">Tap left or right (or swipe, or use arrow keys). Catch keys and green flags, dodge red flags.</p>
+ <canvas class="cv" id="rc" width="400" height="533"></canvas><div class="ctl" style="margin-top:10px"><button class="btn ghost" id="L">◀ Left</button><button class="btn ghost" id="R">Right ▶</button></div><div id="end"></div>`);
+ const c=$('#rc'),x=c.getContext('2d'),W=400,H=533,lanes=[W/6,W/2,W*5/6];
+ let lane=1,px=lanes[1],items=[],t=0,lives=3,keys=0,peace=0,spd=3,alive=true,last=performance.now(),spawn=0,raf,floats=[];
+ const RED=['drama','guilt trip','gossip','"you changed"','energy vampire','old habits'],GREEN=['peace','prayer','support','loyalty','joy'];
+ const move=d=>{lane=Math.max(0,Math.min(2,lane+d))};
+ $('#L').onclick=()=>move(-1);$('#R').onclick=()=>move(1);
+ const key=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};addEventListener('keydown',key);
+ let sx=null;c.addEventListener('pointerdown',e=>{sx=e.clientX});c.addEventListener('pointerup',e=>{const b=c.getBoundingClientRect();const dx=e.clientX-(sx??e.clientX);if(Math.abs(dx)>25)move(dx>0?1:-1);else move(e.clientX-b.left<b.width/2?-1:1)});
+ const loop=now=>{const dt=Math.min(40,now-last)/16.7;last=now;t+=dt;spd=3+t/600;spawn-=dt;
+  if(spawn<=0){const r=Math.random();items.push({l:Math.floor(Math.random()*3),y:-30,k:r<.4?'key':r<.62?'green':'red',w:r<.62?pick(GREEN):pick(RED)});spawn=Math.max(18,46-t/90)}
+  px+=(lanes[lane]-px)*.3;
+  for(const it of items){it.y+=spd*dt*1.6;if(!it.hit&&Math.abs(it.y-(H-80))<34&&Math.abs(lanes[it.l]-px)<50){it.hit=1;
+    if(it.k==='key'){keys++;floats.push(['+1 key','#E9CF8A',px,H-120,0])}else if(it.k==='green'){peace++;floats.push(['+'+it.w,'#7fd6a6',px,H-120,0])}else{lives--;floats.push(['blocked? no!','#ff7a93',px,H-120,0]);if(lives<=0)alive=false}}}
+  items=items.filter(i=>i.y<H+40&&!i.hit);
+  // draw
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4A1D36');g.addColorStop(1,'#171416');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(200,162,78,.35)';x.setLineDash([14,16]);x.lineDashOffset=-t*spd*1.6;x.lineWidth=2;[W/3,W*2/3].forEach(lx=>{x.beginPath();x.moveTo(lx,0);x.lineTo(lx,H);x.stroke()});x.setLineDash([]);
+  for(const it of items){const cx=lanes[it.l],cy=it.y;
+   if(it.k==='key'){x.strokeStyle='#E9CF8A';x.lineWidth=5;x.beginPath();x.arc(cx-10,cy,10,0,7);x.moveTo(cx,cy);x.lineTo(cx+22,cy);x.moveTo(cx+16,cy);x.lineTo(cx+16,cy+9);x.stroke()}
+   else{const red=it.k==='red';x.fillStyle=red?'#C2304A':'#3E8E6B';x.strokeStyle='#E9CF8A';x.lineWidth=3;x.beginPath();x.moveTo(cx-24,cy+22);x.lineTo(cx-24,cy-22);x.stroke();x.beginPath();x.moveTo(cx-22,cy-22);x.lineTo(cx+26,cy-14);x.lineTo(cx-22,cy-2);x.closePath();x.fill();
+    x.fillStyle='#F3E9DC';x.font='600 12px Poppins,sans-serif';x.textAlign='center';x.fillText(it.w,cx,cy+36)}}
+  x.save();x.beginPath();x.arc(px,H-80,34,0,7);x.closePath();x.fillStyle='#151214';x.fill();x.clip();if(FACE.complete)x.drawImage(FACE,px-34,H-114,68,68);x.restore();
+  x.strokeStyle='#C8A24E';x.lineWidth=4;x.beginPath();x.arc(px,H-80,34,0,7);x.stroke();x.fillStyle='#C8A24E';x.beginPath();x.moveTo(px-14,H-112);x.lineTo(px-8,H-124);x.lineTo(px,H-114);x.lineTo(px+8,H-124);x.lineTo(px+14,H-112);x.fill();
+  for(const f of floats){f[4]+=dt;x.globalAlpha=Math.max(0,1-f[4]/40);x.fillStyle=f[1];x.font='600 15px Poppins';x.textAlign='center';x.fillText(f[0],f[2],f[3]-f[4]*1.5)}x.globalAlpha=1;floats=floats.filter(f=>f[4]<40);
+  x.fillStyle='#F3E9DC';x.font='600 16px Poppins';x.textAlign='left';x.fillText('♥'.repeat(lives),14,28);x.textAlign='right';x.fillStyle='#E9CF8A';x.fillText(`keys ${keys} · peace ${peace}`,W-14,28);
+  if(alive&&t<60*45)raf=requestAnimationFrame(loop);else finish()};
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const finish=()=>{removeEventListener('keydown',key);const k=keys+peace;addKeys(k);
+  const score=keys*10+peace*15+Math.floor(t/60)*2;const board=store.get('runBoard',[]);const best=board.length?board[0].s:0;
+  board.push({s:score,d:new Date().toLocaleDateString()});board.sort((a,b)=>b.s-a.s);const top=board.slice(0,5);store.set('runBoard',top);
+  $('#end').innerHTML=`<div class="verse">${score>best?'🏆 New personal best!':alive?'You made it!':'Too much drama got through.'} Score: ${score}<small>${keys} keys · ${peace} green flags · +${k} keys</small></div>
+  <div class="lbl">Your top scores</div><div style="margin-top:6px">${top.map((r,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid rgba(200,162,78,.3);${r.s===score?'color:#ff5fae;font-weight:600':''}"><span>${['👑','2','3','4','5'][i]} ${r.d}</span><span>${r.s}</span></div>`).join('')}</div>
+  ${shareBtn('Guard Your Access Run','I scored '+score+' guarding my peace.','Can you beat me? Red flags stay out.')}<p class="fine">Scores save on this phone. Share your card and tag @godsaccess for the weekly shoutout.</p>
+  <button class="btn" data-act="replay" data-g="runner">Run again</button>${backBtn()}`};
+ raf=requestAnimationFrame(loop);stopFn=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',key)}}
+
+/* ===== ACCESS MATCH ===== */
+const TILES=[
+ '<path d="M10 34l4-20 8 10 8-14 8 14 8-10 4 20z" fill="#C8A24E"/><circle cx="30" cy="10" r="3" fill="#E83D91"/>',
+ '<path d="M30 50S8 36 8 22a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 14-22 28-22 28z" fill="#E83D91"/>',
+ '<circle cx="18" cy="30" r="9" fill="none" stroke="#E9CF8A" stroke-width="5"/><path d="M27 30h24M44 30v8M50 30v6" stroke="#E9CF8A" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M30 6l18 16-18 30-18-30z" fill="#F3F6FF"/><path d="M12 22h36M30 6l-8 16 8 30 8-30z" fill="none" stroke="#9fb4d8" stroke-width="1.5"/>',
+ '<circle cx="30" cy="26" r="16" fill="#9b2c5c"/><path d="M30 14c6 4 8 10 2 14-6-4-6-10-2-14zM20 26c6-2 10 2 10 8-6 0-10-3-10-8zM40 26c-6-2-10 2-10 8 6 0 10-3 10-8z" fill="#f06aa8"/><path d="M30 42v12" stroke="#3E8E6B" stroke-width="3"/>',
+ '<path d="M24 8h12v14h14v12H36v20H24V34H10V22h14z" fill="#F3E9DC" stroke="#C8A24E" stroke-width="2"/>'];
+const tile=i=>`<svg viewBox="0 0 60 60" aria-hidden="true">${TILES[i]}</svg>`;
+function match(){const N=6,T=TILES.length,GOAL=1500;let b=[],sel=null,score=0,moves=18,busy=false;
+ const rnd=()=>Math.floor(Math.random()*T);
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v;do{v=rnd()}while((c>1&&b[r*N+c-1]===v&&b[r*N+c-2]===v)||(r>1&&b[(r-1)*N+c]===v&&b[(r-2)*N+c]===v));b.push(v)}
+ show(`<h2>Access Match</h2><p class="sub">Swap neighbors to match 3+. Reach ${GOAL} points in 18 moves to unlock a tee.</p>
+  <div class="rushtop"><span id="mv">Moves: 18</span><span id="sc">Score: 0</span></div><div class="bar"><b id="mp" style="width:0"></b></div>
+  <div class="grid" id="grid"></div><button class="btn ghost" id="hint">💡 Show me a move</button><div class="msg" id="msg"></div><div id="end"></div>`);
+ const possible=()=>{for(let i=0;i<N*N;i++)for(const j of [i+1,i+N]){if(j>=N*N||(j===i+1&&i%N===N-1))continue;[b[i],b[j]]=[b[j],b[i]];const ok=find().length>0;[b[i],b[j]]=[b[j],b[i]];if(ok)return[i,j]}return null};
+ const reshuffle=()=>{let t=0;do{b=shuffle(b);t++}while((find().length||!possible())&&t<200);say('No moves left, so the board got a fresh shuffle ✨');paint()};
+ const paint=(pops=[])=>{$('#grid').innerHTML=b.map((v,i)=>`<button class="tile${sel===i?' sel':''}${pops.includes(i)?' pop':''}" data-i="${i}" aria-label="tile">${v<0?'':tile(v)}</button>`).join('');
+  $('#mv').textContent='Moves: '+moves;$('#sc').textContent='Score: '+score;$('#mp').style.width=Math.min(100,score/GOAL*100)+'%'};
+ const find=()=>{const m=new Set();for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=b[r*N+c];if(v<0)continue;
+   if(c<N-2&&b[r*N+c+1]===v&&b[r*N+c+2]===v){let k=c;while(k<N&&b[r*N+k]===v)m.add(r*N+k++)}
+   if(r<N-2&&b[(r+1)*N+c]===v&&b[(r+2)*N+c]===v){let k=r;while(k<N&&b[k*N+c]===v){m.add(k*N+c);k++}}}return [...m]};
+ const resolve=(combo=1)=>{const m=find();if(!m.length){busy=false;check();if(!busy&&!possible())reshuffle();return}
+  score+=m.length*10*combo;if(combo>1)say(`Combo x${combo}!`);m.forEach(i=>b[i]=-1);
+  for(let c=0;c<N;c++){let col=[];for(let r=N-1;r>=0;r--)if(b[r*N+c]>=0)col.push(b[r*N+c]);for(let r=N-1,k=0;r>=0;r--,k++)b[r*N+c]=k<col.length?col[k]:rnd()}
+  paint(m);setTimeout(()=>resolve(combo+1),280)};
+ const check=()=>{if(score>=GOAL||moves<=0){const win=score>=GOAL;const k=Math.round(score/150);addKeys(k);let msg='';if(win){const d=DESIGNS.find(d=>!G.owned.includes(d.id))||DESIGNS[0];own(d.id);msg=`<br>Unlocked: ${d.name}`}
+  $('#end').innerHTML=`<div class="verse">${win?'Vision unlocked!':'So close, Queen.'} ${score} points · +${k} keys${msg}<small>Write the vision, make it plain</small></div><button class="btn" data-act="replay" data-g="match">Play again</button>${backBtn()}`;busy=true}};
+ $('#grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||busy)return;const i=+t.dataset.i;
+  if(sel===null){sel=i;paint();return}
+  const a=sel;sel=null;const adj=(Math.abs(a-i)===1&&Math.floor(a/N)===Math.floor(i/N))||Math.abs(a-i)===N;
+  if(!adj||a===i){paint();return}
+  [b[a],b[i]]=[b[i],b[a]];if(!find().length){[b[a],b[i]]=[b[i],b[a]];say('No match there. Try another swap.');paint();return}
+  moves--;busy=true;say('');paint();setTimeout(()=>resolve(1),150)});
+ $('#hint').onclick=()=>{if(busy)return;const p=possible();if(!p)return reshuffle();paint();p.forEach(i=>{const t=document.querySelector(`[data-i="${i}"]`);if(t){t.classList.add('sel')}});say('Swap the two glowing tiles.')};
+ paint()}
+
+/* ===== WOULD YOU RATHER ===== */
+const WYR=[
+ ['Pray first','Scroll first','Yes! God gets the first word, so the day follows.','Comparison steals your morning. Give God the first scroll.'],
+ ['Rhinestone tee','Plain tee','Sparkle on purpose. Drop One is made for you.','Nothing wrong with plain, but you were made to shine.'],
+ ['A small circle that prays for you','A big crowd that claps for you','Quality over quantity. Your circle is your covering.','Applause fades. Prayer lasts.'],
+ ['Peace and quiet','Chaos with company','Protect that peace, Queen.','Some company costs too much.'],
+ ['Text him back at 2am','Go to sleep and wake up healed','Girl… put the phone down. 😅','That\'s growth. Rest is a boundary too.'],
+ ['Booked and busy','Booked and blessed','Busy is cute, but blessed is better.','Blessed and booked. That\'s the goal.'],
+ ['Explain your worth','Wear your worth','You don\'t owe anyone an explanation.','Exactly. Let it speak for you.'],
+ ['Wait for the right season','Rush the vision','Rushing is how we settle.','Write it down, make it plain, and trust the timing.']];
+const WYR_BEST=[0,0,0,0,1,1,1,0];
+function wyr(){let q=0,score=0;
+ const ask=(note)=>{if(q>=WYR.length)return done();const w=WYR[q];
+  show(`<h2>Would You Rather?</h2><div class="qn">Question ${q+1} of ${WYR.length}</div>
+   <div class="wyr"><button data-w="0">${w[0]}</button><div class="or">or</div><button data-w="1">${w[1]}</button></div>
+   ${note?`<div class="note">${note}</div>`:''}
+   ${q===4?ctaCard('Quick break, Queen','Choosing you gets easier with the right tools. See the workbooks.','academy'):''}
+   ${backBtn()}`);
+  stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const a=+b.dataset.w;if(a===WYR_BEST[q])score++;const n=WYR[q][2+a];q++;ask(n)})};
+ const done=()=>{const k=score+2;addKeys(k);
+  show(`<h2>${score>=6?'Certified Queen':score>=4?'Glow-up in progress':'We\'re working on it, sis'}</h2><div class="script">you chose you ${score} of ${WYR.length} times</div>
+   <div class="verse">"I will praise thee; for I am fearfully and wonderfully made."<small>Psalm 139:14 · +${k} keys</small></div>
+   ${ctaCard('Wear the answer soon','Real rhinestone tees are in process. Get on the drop list.','check')}
+   <button class="btn" data-act="replay" data-g="wyr">Play again</button>${backBtn()}`)};
+ ask('')}
+
+/* ===== LOCK & KEY DROP ===== */
+const LOCK_SVG='<rect x="14" y="26" width="32" height="26" rx="5" fill="#E83D91"/><path d="M20 26v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#E9CF8A" stroke-width="5"/><circle cx="30" cy="37" r="4" fill="#3a1028"/><rect x="28" y="38" width="4" height="8" fill="#3a1028"/>';
+const DROP_T=[0,1,3,4,2,6];/* crown, heart, gem, rose, key, lock */
+const dtile=v=>v===6?`<svg viewBox="0 0 60 60">${LOCK_SVG}</svg>`:tile(v);
+function lockdrop(){const C=8,R=9;let b=Array(C*R).fill(-1),piece=null,score=0,opened=0,over=false,busy=false,tick=0,speed=36,raf,last=performance.now(),acc=0;
+ const rnd=()=>{const r=Math.random();return r<.2?2:r<.4?6:DROP_T[Math.floor(Math.random()*4)]};
+ const spawn=()=>{piece={c:3,r:0,o:0,a:rnd(),b:rnd()};if(!fits(piece)){over=true;finish()}};
+ const cells=p=>{const second=[[0,-1],[1,0],[0,1],[-1,0]][p.o];return[[p.c,p.r,p.a],[p.c+second[0],p.r+second[1],p.b]]};
+ const fits=p=>cells(p).every(([c,r])=>c>=0&&c<C&&r<R&&(r<0||b[r*C+c]<0));
+ const tryMove=(dc,dr,dr2=0)=>{if(!piece||busy||over)return false;const n={...piece,c:piece.c+dc,r:piece.r+dr,o:(piece.o+dr2+4)%4};if(fits(n)){piece=n;paint();return true}return false};
+ show(`<h2>Lock &amp; Key Drop</h2><p class="sub">Land a key next to a lock to open it. Line up 3 of a kind to clear. Fill the Drop One meter.</p>
+  <div class="rushtop"><span id="ls">Score: 0</span><span id="lo">Locks opened: 0/10</span></div><div class="bar"><b id="lm" style="width:0"></b></div>
+  <div class="grid" id="lg" style="grid-template-columns:repeat(${C},minmax(0,1fr));gap:3px;padding:6px;background:linear-gradient(180deg,rgba(200,162,78,.18),rgba(0,0,0,.35))"></div>
+  <div class="ctl" style="grid-template-columns:repeat(4,1fr);margin-top:10px"><button class="btn ghost" id="kl" aria-label="Left">◀</button><button class="btn ghost" id="kr" aria-label="Rotate">⟳</button><button class="btn ghost" id="kd" aria-label="Drop">▼</button><button class="btn ghost" id="kg" aria-label="Right">▶</button></div>
+  <div class="msg" id="msg"></div><div id="end"></div>`);
+ const paint=(pops=[])=>{const v=b.slice();if(piece)for(const[c,r,t]of cells(piece))if(r>=0)v[r*C+c]=t;
+  $('#lg').innerHTML=v.map((t,i)=>`<div class="tile${pops.includes(i)?' pop':''}" style="cursor:default;${t<0?'background:rgba(255,255,255,.03)':''}">${t<0?'':dtile(t)}</div>`).join('');
+  $('#ls').textContent='Score: '+score;$('#lo').textContent=`Locks opened: ${opened}/10`;$('#lm').style.width=Math.min(100,opened*10)+'%'};
+ const settle=()=>{for(let c=0;c<C;c++){const col=[];for(let r=R-1;r>=0;r--)if(b[r*C+c]>=0)col.push(b[r*C+c]);for(let r=R-1,k=0;r>=0;r--,k++)b[r*C+c]=k<col.length?col[k]:-1}};
+ const findClears=()=>{const m=new Set();let locks=0;
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const i=r*C+c,v=b[i];if(v<0)continue;
+   if(v===2)for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const cc=c+dc,rr=r+dr;if(cc>=0&&cc<C&&rr>=0&&rr<R&&b[rr*C+cc]===6&&!m.has(rr*C+cc)){m.add(i);m.add(rr*C+cc);locks++;break}}
+   for(const[dc,dr]of[[1,0],[0,1],[1,1],[1,-1]]){let n=1;while(true){const cc=c+dc*n,rr=r+dr*n;if(cc<0||cc>=C||rr<0||rr>=R||b[rr*C+cc]!==v)break;n++}
+    if(n>=3)for(let k=0;k<n;k++)m.add((r+dr*k)*C+c+dc*k)}}
+  return[[...m],locks]};
+ const resolve=(combo=1)=>{const[m,locks]=findClears();if(!m.length){busy=false;spawn();paint();return}
+  opened+=locks;score+=m.length*10*combo+locks*40;say(locks?['Unlocked!','Access granted','Favor!'][Math.min(2,combo-1)]:combo>1?`Combo x${combo}`:'');
+  m.forEach(i=>b[i]=-1);paint(m);setTimeout(()=>{settle();paint();
+   if(opened>=10&&!lockdrop.won){lockdrop.won=1;const d=DESIGNS.find(d=>!G.owned.includes(d.id))||DESIGNS[2];own(d.id);addKeys(8);say(`Drop One meter full! ${d.name} unlocked +8 keys`)}
+   setTimeout(()=>resolve(combo+1),160)},260)};
+ const land=()=>{for(const[c,r,t]of cells(piece)){if(r<0){over=true;return finish()}b[r*C+c]=t}piece=null;busy=true;settle();paint();setTimeout(()=>resolve(1),120)};
+ const step=()=>{if(!tryMove(0,1))land()};
+ $('#kl').onclick=()=>tryMove(-1,0);$('#kg').onclick=()=>tryMove(1,0);$('#kr').onclick=()=>tryMove(0,0,1)||tryMove(-1,0,1)||tryMove(1,0,1);$('#kd').onclick=()=>{if(busy||!piece)return;while(tryMove(0,1));land()};
+ const key=e=>{if(!piece)return;if(e.key==='ArrowLeft')tryMove(-1,0);if(e.key==='ArrowRight')tryMove(1,0);if(e.key==='ArrowUp')tryMove(0,0,1);if(e.key==='ArrowDown'){e.preventDefault();step()}};addEventListener('keydown',key);
+ const finish=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',key);const k=Math.max(1,Math.round(score/120));addKeys(k);
+  $('#end').innerHTML=`<div class="verse">The box is full! ${score} points · ${opened} locks opened · +${k} keys<small>Every lock opens in God's timing</small></div>${ctaCard('Unlock your next level','God\'s Access Academy workbooks for this season','academy')}<button class="btn" data-act="replay" data-g="lockdrop">Play again</button>${backBtn()}`};
+ lockdrop.won=0;spawn();paint();
+ const loop=now=>{acc+=now-last;last=now;const iv=Math.max(300,720-score/6);if(acc>iv){acc=0;if(piece&&!busy&&!over)step()}if(!over)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+ stopFn=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',key)}}
+
+/* ===== KEY QUEST ===== */
+const MAZE=[
+'#############',
+'#k....#....k#',
+'#.##.#.#.##.#',
+'#...........#',
+'#.#.##.##.#.#',
+'#.#...#...#.#',
+'#.###.#.###.#',
+'#.....P.....#',
+'#.##.###.##.#',
+'#...........#',
+'#.#.#.#.#.#.#',
+'#k.....#...k#',
+'#.###.#.###.#',
+'#...........#',
+'#############'];
+function keyquest(){const R=MAZE.length,C=MAZE[0].length;const wall=(c,r)=>MAZE[r]?.[c]!=='.'&&MAZE[r]?.[c]!=='k'&&MAZE[r]?.[c]!=='P';
+ let dots=new Map();let start;MAZE.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='.')dots.set(r*C+c,'d');if(ch==='k')dots.set(r*C+c,'k');if(ch==='P')start=[c,r]}));
+ const total=dots.size;let lives=3,score=0,shield=0,raf,last=performance.now(),over=false;
+ const P={c:start[0],r:start[1],x:start[0],y:start[1],d:[0,0],q:[0,0],sp:.075};
+ const FLAGS=[{n:'Drama',c:1,r:1},{n:'Gossip',c:11,r:13},{n:'Guilt Trip',c:11,r:1}].map(f=>({...f,x:f.c,y:f.r,d:[0,0],sp:.05,home:[f.c,f.r]}));
+ show(`<h2>Key Quest</h2><p class="sub">Collect every key. Dodge the red flags. Grab a rhinestone for a prayer shield.</p>
+  <canvas class="cv" id="kq" width="390" height="450" style="aspect-ratio:13/15"></canvas>
+  <div class="ctl" style="grid-template-columns:repeat(3,1fr);max-width:260px;margin:10px auto 0">
+   <span></span><button class="btn ghost" data-dir="0,-1" aria-label="Up">▲</button><span></span>
+   <button class="btn ghost" data-dir="-1,0" aria-label="Left">◀</button><button class="btn ghost" data-dir="0,1" aria-label="Down">▼</button><button class="btn ghost" data-dir="1,0" aria-label="Right">▶</button></div>
+  <div class="msg" id="msg"></div><div id="end"></div>`);
+ const cv=$('#kq'),x=cv.getContext('2d'),S=30;
+ stage.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{P.q=b.dataset.dir.split(',').map(Number)});
+ const key=e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();P.q=m}};addEventListener('keydown',key);
+ let sx,sy;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});cv.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;P.q=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]});
+ const moveEnt=(e,choose,dt)=>{const tx=e.c+e.d[0],ty=e.r+e.d[1];
+  if(e.d[0]||e.d[1]){e.x+=e.d[0]*e.sp*dt;e.y+=e.d[1]*e.sp*dt;
+   if((e.d[0]&&Math.sign(tx-e.x)!==e.d[0])||(e.d[1]&&Math.sign(ty-e.y)!==e.d[1])||(e.x===tx&&e.y===ty)){e.c=tx;e.r=ty;e.x=tx;e.y=ty;choose(e)}}else choose(e)};
+ const choosePlayer=e=>{if(!wall(e.c+P.q[0],e.r+P.q[1]))e.d=P.q.slice();else if(wall(e.c+e.d[0],e.r+e.d[1]))e.d=[0,0];
+  const k=e.r*C+e.c;if(dots.has(k)){const t=dots.get(k);dots.delete(k);if(t==='k'){shield=360;say('Prayer shield! Red flags have to run.');score+=50}else{score+=10}}
+  if(!dots.size)win()};
+ const chooseFlag=f=>{const opts=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>!wall(f.c+d[0],f.r+d[1])&&!(d[0]===-f.d[0]&&d[1]===-f.d[1]));const list=opts.length?opts:[[-f.d[0],-f.d[1]]];
+  const dist=d=>Math.hypot(f.c+d[0]-P.c,f.r+d[1]-P.r);list.sort((a,b)=>shield?dist(b)-dist(a):dist(a)-dist(b));f.d=Math.random()<.3?list[Math.floor(Math.random()*list.length)]:list[0]};
+ const hit=()=>{for(const f of FLAGS)if(Math.hypot(f.x-P.x,f.y-P.y)<.7){if(shield){score+=100;say(`${f.n} blocked! +100`);Object.assign(f,{c:f.home[0],r:f.home[1],x:f.home[0],y:f.home[1],d:[0,0]})}
+  else{lives--;say(lives?`${f.n} got through. Guard your gate!`:'');Object.assign(P,{c:start[0],r:start[1],x:start[0],y:start[1],d:[0,0],q:[0,0]});FLAGS.forEach(g=>Object.assign(g,{c:g.home[0],r:g.home[1],x:g.home[0],y:g.home[1],d:[0,0]}));if(!lives)lose();return}}};
+ const draw=()=>{x.fillStyle='#1d1219';x.fillRect(0,0,390,450);
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(wall(c,r)){x.fillStyle='#4A1D36';x.fillRect(c*S+2,r*S+2,S-4,S-4);x.strokeStyle='rgba(200,162,78,.7)';x.lineWidth=1.5;x.strokeRect(c*S+2.5,r*S+2.5,S-5,S-5)}
+  for(const[k,t]of dots){const c=k%C,r=Math.floor(k/C),cx=c*S+S/2,cy=r*S+S/2;
+   if(t==='d'){x.strokeStyle='#E9CF8A';x.lineWidth=2;x.beginPath();x.arc(cx-3,cy,3,0,7);x.moveTo(cx,cy);x.lineTo(cx+6,cy);x.stroke()}
+   else{x.fillStyle='#F3F6FF';x.beginPath();x.moveTo(cx,cy-9);x.lineTo(cx+8,cy-2);x.lineTo(cx,cy+9);x.lineTo(cx-8,cy-2);x.closePath();x.fill();x.strokeStyle='#E83D91';x.stroke()}}
+  for(const f of FLAGS){const cx=f.x*S+S/2,cy=f.y*S+S/2;x.strokeStyle='#E9CF8A';x.lineWidth=2.5;x.beginPath();x.moveTo(cx-8,cy+12);x.lineTo(cx-8,cy-12);x.stroke();
+   x.fillStyle=shield?(shield<90&&shield%20<10?'#C2304A':'#7a7f9a'):'#C2304A';x.beginPath();x.moveTo(cx-7,cy-12);x.lineTo(cx+12,cy-6);x.lineTo(cx-7,cy);x.closePath();x.fill();
+   x.fillStyle='#F3E9DC';x.font='600 9px Poppins,sans-serif';x.textAlign='center';x.fillText(f.n,cx,cy+21)}
+  const px=P.x*S+S/2,py=P.y*S+S/2;x.save();x.beginPath();x.arc(px,py,13,0,7);x.clip();x.fillStyle='#151214';x.fill();if(FACE.complete)x.drawImage(FACE,px-13,py-13,26,26);x.restore();
+  x.strokeStyle=shield?'#7fd6a6':'#C8A24E';x.lineWidth=shield?4:2.5;x.beginPath();x.arc(px,py,shield?16:13,0,7);x.stroke();
+  x.fillStyle='#C8A24E';x.beginPath();x.moveTo(px-7,py-12);x.lineTo(px-4,py-19);x.lineTo(px,py-14);x.lineTo(px+4,py-19);x.lineTo(px+7,py-12);x.fill();
+  x.fillStyle='#F3E9DC';x.font='600 13px Poppins';x.textAlign='left';x.fillText('♥'.repeat(lives),8,445);x.textAlign='right';x.fillStyle='#E9CF8A';x.fillText(`keys ${total-dots.size}/${total} · ${score}`,382,445)};
+ const loop=now=>{const dt=Math.min(40,now-last)/16.7;last=now;if(over)return;if(shield>0)shield-=dt;
+  moveEnt(P,choosePlayer,dt);FLAGS.forEach(f=>moveEnt(f,chooseFlag,dt*(shield?.7:1)));hit();draw();if(!over)raf=requestAnimationFrame(loop)};
+ const endWith=html=>{over=true;cancelAnimationFrame(raf);removeEventListener('keydown',key);draw();$('#end').innerHTML=html};
+ const win=()=>{const k=10;addKeys(k);const d=DESIGNS.find(d=>!G.owned.includes(d.id));if(d)own(d.id);
+  endWith(`<div class="verse">Every key collected! +${k} keys${d?`<br>Unlocked: ${d.name}`:''}<small>No weapon that is formed against thee shall prosper · Isaiah 54:17</small></div>${ctaCard('Real rhinestone tees are on the way','Drop One is still in process. Join the drop list.','check')}<button class="btn" data-act="replay" data-g="keyquest">Play again</button>${backBtn()}`)};
+ const lose=()=>{const k=Math.max(1,Math.round(score/100));addKeys(k);endWith(`<div class="verse">The red flags got you this time. ${score} points · +${k} keys<small>Guard your gate and try again</small></div><button class="btn" data-act="replay" data-g="keyquest">Try again</button>${backBtn()}`)};
+ draw();raf=requestAnimationFrame(loop);stopFn=()=>{over=true;cancelAnimationFrame(raf);removeEventListener('keydown',key)}}
+
+/* ===== shared helpers (round 2) ===== */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=()=>{const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate()};
+
+/* ===== HIDDEN WORTH (6 rounds, fresh words every play) ===== */
+const HW_BANK=['KEY','CROWN','WORTH','GRACE','PEACE','ACCESS','CHOSEN','FAVOR','QUEEN','PRAY','HEALED','VISION','FAITH','LOYAL','BLESSED','WORTHY','ENOUGH','MERCY','JOY','HOPE','LOVED','STRONG','BOLD','RISE','SHINE','GLOW','HEIR','PURPOSE','COVERED','KINGDOM','PRAISE','WISDOM','BRAVE','FREE','WHOLE','SOFT','ROYAL','GIFTED','VALUED','RESTORED'];
+const HW_VERSES=[['"I will praise thee; for I am fearfully and wonderfully made."','Psalm 139:14'],['"Keep thy heart with all diligence; for out of it are the issues of life."','Proverbs 4:23'],['"Write the vision, and make it plain upon tables."','Habakkuk 2:2'],['"Strength and honour are her clothing; and she shall rejoice in time to come."','Proverbs 31:25'],['"God is in the midst of her; she shall not be moved."','Psalm 46:5'],['"I can do all things through Christ which strengtheneth me."','Philippians 4:13']];
+function hiddenworth(level=0,pool=null){const ROUNDS=6;pool=pool||shuffle(HW_BANK);const words=pool.slice(level*5,level*5+5);const V=HW_VERSES[level%HW_VERSES.length];
+ const N=8;let grid,place,found=new Set(),sel=null;
+ for(let tries=0;tries<300;tries++){grid=Array(N*N).fill('');place={};let ok=true;
+  for(const w of words){let done=false;for(let t=0;t<200&&!done;t++){const[dc,dr]=[[1,0],[0,1],[1,1],[1,-1]][Math.floor(Math.random()*4)];
+   const c0=Math.floor(Math.random()*N),r0=Math.floor(Math.random()*N),ce=c0+dc*(w.length-1),re=r0+dr*(w.length-1);if(ce<0||ce>=N||re<0||re>=N)continue;
+   let fit=true;for(let k=0;k<w.length;k++){const g=grid[(r0+dr*k)*N+c0+dc*k];if(g&&g!==w[k]){fit=false;break}}if(!fit)continue;
+   const cells=[];for(let k=0;k<w.length;k++){const i=(r0+dr*k)*N+c0+dc*k;grid[i]=w[k];cells.push(i)}place[w]=cells;done=true}if(!done){ok=false;break}}if(ok)break}
+ const A='ABCDEFGHIJKLMNOPRSTUVWY';grid=grid.map(g=>g||A[Math.floor(Math.random()*A.length)]);
+ show('<div id="hwbox"></div>');
+ const paint=(msg='')=>{const fc=new Set([...found].flatMap(w=>place[w]));
+  $('#hwbox').innerHTML=`<h2>Hidden Worth</h2><div class="qn">Round ${level+1} of ${ROUNDS} · new words every time you play</div><p class="sub">Tap the first letter of a word, then the last letter.</p>
+  <div class="row">${words.map(w=>`<span class="chip${found.has(w)?' on':''}" style="cursor:default;${found.has(w)?'text-decoration:line-through':''}">${w}</span>`).join('')}</div>
+  <div class="grid" id="hw" style="grid-template-columns:repeat(${N},minmax(0,1fr));gap:4px">${grid.map((ch,i)=>`<button class="tile" data-h="${i}" style="font:600 18px 'Cormorant Garamond',serif;color:#FBF3E6;${fc.has(i)?'background:rgba(232,61,145,.55)':''}${sel===i?';background:rgba(200,162,78,.6)':''}">${ch}</button>`).join('')}</div>
+  <div class="msg" id="msg">${msg}</div><div id="end"></div>`;
+  $('#hw').onclick=e=>{const t=e.target.closest('[data-h]');if(!t)return;const i=+t.dataset.h;if(sel===null){sel=i;paint();return}
+   const a=sel;sel=null;const hit=words.find(w=>!found.has(w)&&((place[w][0]===a&&place[w].at(-1)===i)||(place[w][0]===i&&place[w].at(-1)===a)));
+   if(hit){found.add(hit);addKeys(1)}paint(hit?`Found ${hit}! +1 key`:'Not quite. Tap the first and last letter.');
+   if(found.size===words.length){const last=level===ROUNDS-1;
+    $('#end').innerHTML=`<div class="verse">${V[0]}<small>${V[1]} · round ${level+1} complete</small></div>${(level===2||last)?ctaCard('Go deeper with God\'s Access Academy','Faith workbooks for knowing your worth','academy'):''}
+    ${last?`<button class="btn" data-act="replay" data-g="hiddenworth">Play again with new words</button>`:`<button class="btn" id="nextlvl">Next round</button>`}${backBtn()}`;
+    if(!last)$('#nextlvl').onclick=()=>hiddenworth(level+1,pool)}}};
+ paint()}
+
+/* ===== CROWN REVEAL (daily word + fresh mix every play) ===== */
+const CR_BANK=[
+ ['WORTHY','What you have always been','I am worthy of love that doesn\'t cost me my peace.'],
+ ['CHOSEN','Picked on purpose','I am chosen. I don\'t have to audition for love.'],
+ ['HEALED','Not hardened, just…','I am healed, not hardened. My softness is my strength.'],
+ ['BOUNDARIES','Holy lines you draw','My boundaries aren\'t mean. They\'re holy.'],
+ ['FAVOR','God\'s blessing you didn\'t earn','Favor follows me into every room I walk into.'],
+ ['ENOUGH','Exactly what you are','I am enough, even on the days I don\'t feel like it.'],
+ ['QUEEN','Your royal title','I carry myself like the Queen God created me to be.'],
+ ['FEARLESS','Faith over fear makes you…','I move fearlessly because God goes before me.'],
+ ['VISION','Write it down, make it plain','I will write the vision and run with it.'],
+ ['UNSTOPPABLE','What nothing can hold back','Nothing can hold me back but me, and I choose to keep going.'],
+ ['BEAUTIFUL','How He made you','I am beautiful, inside and out, just as God designed me.'],
+ ['RESTORED','Given back better','What was taken from me is being restored, with interest.'],
+ ['COVERED','Protected by grace','I am covered. What was meant to break me will build me.'],
+ ['PEACE','What you protect now','I protect my peace like it\'s priceless, because it is.'],
+ ['ANOINTED','Set apart for this','I am anointed for the assignment in front of me.'],
+ ['DAUGHTER','Who you are to the King','I am a daughter of the King, and I walk like it.'],
+ ['STANDARDS','Not too much, just right','My standards aren\'t too much. They\'re my worth in writing.'],
+ ['LOVED','Before you did a thing','I am loved without having to earn it.'],
+ ['WHOLE','Nothing missing, nothing broken','I am whole on my own, and love adds to me.'],
+ ['BOLD','Moving even when afraid','I will be bold with the dreams God placed in me.'],
+ ['GRACE','Room to grow','I give myself grace while I grow.'],
+ ['PURPOSE','Why you\'re here','My life has purpose, and my pain is not wasted.'],
+ ['RADIANT','How you glow','I am radiant because His light lives in me.'],
+ ['FREE','No more chains','I am free from who I used to have to be.'],
+ ['SECURE','Not shaken anymore','I am secure in who I am and whose I am.'],
+ ['ABUNDANCE','More than enough','I am open to the abundance God has for me.'],
+ ['WISDOM','What you ask Him for','I walk in wisdom and choose what\'s good for me.'],
+ ['ROYALTY','Your bloodline in Christ','I don\'t beg for a seat. I was born into royalty.'],
+ ['BRAVE','Your heart, right now','I am brave enough to start over.'],
+ ['REDEEMED','Bought back','My past is redeemed. My future is bright.']];
+const JEWELS=6;
+function crown(idx=0,set=null){if(!set){const daily=CR_BANK[dayKey()%CR_BANK.length];set=[daily,...shuffle(CR_BANK.filter(x=>x!==daily)).slice(0,9)]}
+ const[word,hint,decl]=set[idx];let guessed=new Set(),miss=0,done=false;const ROUNDS=set.length;
+ show('<div id="crbox"></div>');
+ const gems=()=>`<svg viewBox="0 0 240 110" style="width:min(70%,260px);display:block;margin:6px auto 0" aria-label="${JEWELS-miss} jewels left">
+  <path d="M24 96 14 30l50 32 56-50 56 50 50-32-10 66z" fill="#C8A24E" stroke="#fff3c4" stroke-width="3"/><rect x="22" y="94" width="196" height="14" rx="5" fill="#C8A24E"/>
+  ${[[14,30],[64,62],[120,12],[176,62],[226,30],[120,74]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===5?12:9}" fill="${i<JEWELS-miss?'#E83D91':'#3a2a33'}" stroke="${i<JEWELS-miss?'#fff':'#5a4a52'}" stroke-width="2.5"/>`).join('')}</svg>`;
+ const solved=()=>[...word].every(ch=>guessed.has(ch));
+ const paint=(msg='')=>{const keys='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  $('#crbox').innerHTML=`<h2>Crown Reveal</h2><div class="qn">${idx===0?'Today\'s Crown · a new word every day':`Word ${idx+1} of ${ROUNDS}`}</div>${gems()}
+  <p class="sub" style="margin-top:8px">Hint: ${hint}</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 12px">${[...word].map(ch=>`<span style="width:${word.length>9?26:34}px;height:46px;border-bottom:3px solid #C8A24E;display:grid;place-items:center;font:600 30px 'Cormorant Garamond',serif;color:${guessed.has(ch)?'#FBF3E6':done?'#F7C6DE':'transparent'}">${ch}</span>`).join('')}</div>
+  ${done?'':`<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px">${keys.map(k=>`<button class="tile" data-l="${k}" ${guessed.has(k)?'disabled':''} style="aspect-ratio:auto;min-height:44px;font:600 17px Poppins,sans-serif;color:${guessed.has(k)?(word.includes(k)?'#7fd6a6':'#6d5a63'):'#FBF3E6'};${guessed.has(k)?'opacity:.55':''}">${k}</button>`).join('')}</div>`}
+  <div class="msg" id="msg">${msg}</div><div id="end"></div>`;
+  if(done){const win=solved();
+   $('#end').innerHTML=`<div class="verse" style="font-size:24px">"${decl}"<small>${win?'Declaration unlocked · say it out loud':'Here\'s your word anyway, Queen · say it out loud'}</small></div>
+   ${shareBtn('My declaration',decl,'Crown Reveal · '+word)}<button class="btn ghost" id="copy">Copy my declaration</button>
+   ${(idx===4||idx===ROUNDS-1)?ctaCard('Speak it, then live it','God\'s Access Academy workbooks turn declarations into real change','academy'):''}
+   ${idx<ROUNDS-1?`<button class="btn" id="nextw">Next word</button>`:`<button class="btn" data-act="replay" data-g="crown">Play again with new words</button>`}${backBtn()}`;
+   $('#copy').onclick=()=>{try{navigator.clipboard.writeText(decl+' #GodsAccess').then(()=>say('Copied! Post it, save it, speak it.'),()=>say('Long-press the declaration to copy it.'))}catch(e){say('Long-press the declaration to copy it.')}};
+   if($('#nextw'))$('#nextw').onclick=()=>crown(idx+1,set);return}
+  $('#crbox').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const k=b.dataset.l;guessed.add(k);
+   if(!word.includes(k)){miss++;if(miss>=JEWELS){done=true;addKeys(1);return paint('Your crown is still yours.')}return paint(`No "${k}". ${JEWELS-miss} jewels left.`)}
+   if(solved()){done=true;const k2=2+(JEWELS-miss);addKeys(k2);return paint(`Unlocked with ${JEWELS-miss} jewels left! +${k2} keys`)}
+   paint(`Yes! "${k}" is in there.`)})};
+ paint()}
+
+/* ===== WORTH CARDS (memory match: word ↔ meaning) ===== */
+const WC_BANK=[['WORTHY','Valuable before you do a thing'],['CHOSEN','Picked on purpose by God'],['HEALED','Whole again, not hardened'],['BOUNDARY','A holy line that protects your peace'],['FAVOR','A blessing you didn\'t have to earn'],['ENOUGH','Nothing missing in you'],['COVERED','Protected by His grace'],['PEACE','Calm that doesn\'t depend on people'],['ROYAL','Daughter of the King'],['VISION','What God showed you before it happened'],['RESTORED','Given back better than before'],['BOLD','Moving even while afraid'],['GRACE','Room to grow without shame'],['LOVED','Cared for without conditions']];
+function worthcards(){const pairs=shuffle(WC_BANK).slice(0,6);let deck=shuffle(pairs.flatMap((p,i)=>[{id:i,t:p[0],w:1},{id:i,t:p[1],w:0}]));let open=[],matched=new Set(),moves=0,lock=false;
+ show('<div id="wcbox"></div>');
+ const paint=(msg='')=>{$('#wcbox').innerHTML=`<h2>Worth Cards</h2><p class="sub">Flip two cards. Match each word to what it means.</p><div class="rushtop"><span>Moves: ${moves}</span><span>Matched: ${matched.size}/6</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px">${deck.map((c,i)=>{const up=open.includes(i)||matched.has(c.id);
+   return `<button data-c="${i}" aria-label="${up?esc2(c.t):'face-down card'}" style="aspect-ratio:3/4;border-radius:14px;border:2px solid ${matched.has(c.id)?'#3E8E6B':'#C8A24E'};cursor:pointer;padding:8px;display:grid;place-items:center;text-align:center;
+   background:${up?(c.w?'linear-gradient(160deg,#E83D91,#9b2c5c)':'#F3E9DC'):'radial-gradient(circle at 50% 40%,#5a2340,#321827)'};color:${up?(c.w?'#fff':'#321827'):'#E9CF8A'};
+   font:${up?(c.w?"600 19px 'Cormorant Garamond',serif":"500 13px/1.3 Poppins,sans-serif"):"400 30px 'Pinyon Script',cursive"}">${up?esc2(c.t):'GA'}</button>`}).join('')}</div>
+  <div class="msg" id="msg">${msg}</div><div id="end"></div>`;
+  $('#wcbox').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;if(lock||open.includes(i)||matched.has(deck[i].id))return;open.push(i);
+   if(open.length<2)return paint();moves++;const[a,c]=open;
+   if(deck[a].id===deck[c].id){matched.add(deck[a].id);open=[];addKeys(1);
+    if(matched.size===6){paint(`All matched in ${moves} moves!`);$('#end').innerHTML=`<div class="verse">"But ye are a chosen generation, a royal priesthood."<small>1 Peter 2:9 · ${moves} moves</small></div>${ctaCard('Know these words by heart','God\'s Access Academy workbooks help you live them','academy')}<button class="btn" data-act="replay" data-g="worthcards">Play again with new cards</button>${backBtn()}`;return}
+    return paint(`${pairs[deck[a].id][0]}: ${pairs[deck[a].id][1]} ✓`)}
+   lock=true;paint('Not a match. Remember where they are.');setTimeout(()=>{open=[];lock=false;paint()},1100)})};
+ paint()}
+
+/* ===== MIC MOMENT (speak your truth) ===== */
+const MIC_BANK=['I am beautiful','I am healed','God loves me','My standards aren\'t too much','I am worthy of peace','I am chosen and covered','I deserve love that feels safe','I am allowed to start over','My past does not define me','I am enough as I am','I am becoming who God called me to be','I will not shrink to fit','I am a daughter of the King','My boundaries are holy','I am not behind, I am being prepared','I choose me without guilt'];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micmoment(){const lines=shuffle(MIC_BANK).slice(0,5);let i=0,rec=null;
+ const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean);
+ const close=(said,target)=>{const a=norm(said),b=norm(target);if(!b.length)return false;let hit=b.filter(w=>a.includes(w)).length;return hit/b.length>=.6};
+ show('<div id="mmbox"></div>');
+ const stageSvg=on=>`<svg viewBox="0 0 320 200" style="width:100%;max-width:380px;display:block;margin:0 auto">
+  <defs><radialGradient id="spot" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#fff3c4" stop-opacity="${on?.75:.35}"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient></defs>
+  <rect width="320" height="200" rx="16" fill="#1d1219"/><path d="M110 0h100l70 200H40z" fill="url(#spot)"/>
+  <path d="M0 160h320v40H0z" fill="#4A1D36"/><path d="M0 160h320" stroke="#C8A24E" stroke-width="3"/>
+  <g transform="translate(160 70)"><rect x="-14" y="-34" width="28" height="48" rx="14" fill="${on?'#E83D91':'#C8A24E'}" stroke="#fff3c4" stroke-width="2"/>
+  ${[-22,-12,-2,8].map(y=>`<path d="M-14 ${y}h28" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`).join('')}
+  <path d="M-22 4a22 22 0 0 0 44 0" fill="none" stroke="#C8A24E" stroke-width="4"/><path d="M0 26v50M-20 76h40" stroke="#C8A24E" stroke-width="5" stroke-linecap="round"/></g>
+  ${on?[[60,40],[260,50],[40,110],[280,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join(''):''}</svg>`;
+ const paint=(state='ready',msg='')=>{const L=lines[i];
+  $('#mmbox').innerHTML=`<h2>Mic Moment</h2><div class="qn">Truth ${i+1} of ${lines.length}</div><p class="sub">Step up to the mic and say it out loud like you mean it.</p>${stageSvg(state!=='ready')}
+  <div id="line" style="text-align:center;font:600 clamp(28px,7vw,38px)/1.15 'Cormorant Garamond',serif;color:#FBF3E6;margin:14px 0 4px;text-wrap:balance">${L.split(' ').map((w,k)=>`<span data-w="${k}" style="transition:color .25s">${esc2(w)} </span>`).join('')}</div>
+  <div class="msg" id="msg">${msg}</div>
+  ${state==='done'?`<button class="btn" id="mnext">${i<lines.length-1?'Next truth':'Finish'}</button>`:`<button class="btn" id="mgo">${state==='listening'?'Listening… say it now':'🎤 Step up to the mic'}</button>`}
+  ${state==='karaoke'?'<button class="btn ghost" id="msaid">I said it out loud</button>':''}${backBtn()}`;
+  if($('#mnext'))$('#mnext').onclick=()=>{i++;if(i<lines.length)paint();else finish()};
+  if($('#msaid'))$('#msaid').onclick=()=>win();
+  if($('#mgo'))$('#mgo').onclick=()=>go()};
+ const light=(n)=>$('#line').querySelectorAll('[data-w]').forEach((s,k)=>s.style.color=k<n?'#ff5fae':'#FBF3E6');
+ const win=()=>{addKeys(2);paint('done','🙌🏾 Yes, Queen! Heaven heard that. +2 keys');light(99)};
+ const karaoke=()=>{paint('karaoke','Read along out loud as the words light up.');const n=lines[i].split(' ').length;let k=0;const t=setInterval(()=>{k++;if(!$('#line')){clearInterval(t);return}light(k);if(k>=n)clearInterval(t)},450)};
+ const go=()=>{if(!SR)return karaoke();try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=1;let ok=false;
+   rec.onresult=e=>{const said=[...e.results].map(r=>r[0].transcript).join(' ');const n=norm(said).length;light(n);if(close(said,lines[i])&&!ok){ok=true;try{rec.stop()}catch(_){}win()}};
+   rec.onerror=()=>{if(!ok)karaoke()};rec.onend=()=>{if(!ok&&$('#mgo'))karaoke()};
+   rec.start();paint('listening','🎙️ Listening…')}catch(e){karaoke()}};
+ const finish=()=>{show(`<h2>You spoke ${lines.length} truths over yourself</h2><div class="script">words have power</div>
+  <div class="verse">"Death and life are in the power of the tongue."<small>Proverbs 18:21</small></div>
+  ${shareBtn('I said it out loud',lines[0],'Mic Moment · God\'s Access World')}${ctaCard('Keep speaking life','God\'s Access Academy workbooks help the words stick','academy')}<button class="btn" data-act="replay" data-g="micmoment">New truths</button>${backBtn()}`)};
+ stopFn=()=>{try{rec&&rec.abort()}catch(e){}};
+ paint()}
+
+/* ===== REFLECTION DECK (problem → resource → solution) ===== */
+const DECKS={
+ Fear:[{q:'What is one thing you\'re afraid to do, and why?',r:['Name the worst that could happen, then the best.','Ask: is this fear protecting me or just keeping me small?','Pick one person to tell, so you\'re not carrying it alone.'],v:['"For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."','2 Timothy 1:7'],a:'I can be scared and still say yes to what God called me to.'},
+  {q:'Where in your life are you waiting to feel "ready"?',r:['Ready is a feeling. Obedience is a choice.','Break it into a step so small it feels silly.','Remember the last time you did it afraid and survived.'],v:['"Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."','Joshua 1:9'],a:'I don\'t need to feel ready. I need to take the next step.'}],
+ Boundaries:[{q:'Who or what has been draining you lately, and how?',r:['Notice how you feel before and after time with them.','A boundary is about what YOU will do, not controlling them.','Decide your "no" before the next ask comes.'],v:['"Keep thy heart with all diligence; for out of it are the issues of life."','Proverbs 4:23'],a:'Protecting my peace is not selfish. It\'s stewardship.'},
+  {q:'What do you keep saying yes to when you really mean no?',r:['Practice a short no: "I\'m not able to, but I love you."','You don\'t owe a long explanation.','Guilt is not the same as being wrong.'],v:['"But let your communication be, Yea, yea; Nay, nay."','Matthew 5:37'],a:'My no is holy, and my yes is precious.'}],
+ Worth:[{q:'When do you feel least worthy, and whose voice is it?',r:['Write down the lie, then write God\'s truth beside it.','Trace that voice back. Did it ever deserve your trust?','List 3 things you did right this week.'],v:['"I will praise thee; for I am fearfully and wonderfully made."','Psalm 139:14'],a:'My worth was settled before I ever did a thing.'},
+  {q:'What would you stop accepting if you truly believed you were enough?',r:['Picture your daughter, sister or best friend in your shoes.','Raise one standard this week, just one.','Notice who gets uncomfortable when you grow.'],v:['"But ye are a chosen generation, a royal priesthood."','1 Peter 2:9'],a:'I am chosen, so I choose better for myself.'}],
+ Healing:[{q:'What hurt are you still carrying that you haven\'t said out loud?',r:['Say it to God first. He can handle it.','Write a letter you never send.','Healing is a process, not a performance.'],v:['"He healeth the broken in heart, and bindeth up their wounds."','Psalm 147:3'],a:'I am healing, and I\'m allowed to take my time.'},
+  {q:'What part of you got hard to survive, and what would softness look like now?',r:['Thank that hard part for protecting you.','Let one safe person see the real you this week.','Rest is part of healing, not a reward after it.'],v:['"For I will restore health unto thee, and I will heal thee of thy wounds."','Jeremiah 30:17'],a:'I can be healed without being hardened.'}],
+ Vision:[{q:'If nothing could stop you, what would you build?',r:['Write it like it already happened.','Name the first resource you need: a skill, a person or a tool.','Give it a date, even a scary one.'],v:['"Write the vision, and make it plain upon tables, that he may run that readeth it."','Habakkuk 2:2'],a:'The vision God gave me is worth running with.'},
+  {q:'What new thing is God doing that you keep looking past?',r:['List what\'s working right now, not just what\'s missing.','Ask: what door opened that I haven\'t walked through?','Let go of one old thing to make room.'],v:['"Behold, I will do a new thing; now it shall spring forth; shall ye not know it?"','Isaiah 43:19'],a:'I make room for the new thing God is doing.'}]};
+function reflect(){show(`<h2>Pull a Card</h2><div class="script">reflect · resource · rise</div><p class="sub">Choose what's on your heart. You'll pull three cards: a question, a way through, and your next step.</p>
+ <div class="cards">${Object.keys(DECKS).map(k=>`<button class="card" data-deck="${k}"><span class="ic" style="background:radial-gradient(circle,#5a2340,#321827)"><span style="font:400 30px 'Pinyon Script',cursive;color:#E9CF8A">${k[0]}</span></span><span><h3>${k}</h3><small>${{Fear:'For when fear is talking louder than faith',Boundaries:'For when people are draining you',Worth:'For when you forget who you are',Healing:'For the hurt you\'re still carrying',Vision:'For the dream you keep putting off'}[k]}</small></span></button>`).join('')}</div>
+ <div id="saved"></div>${backBtn()}`);
+ let mine=store.get('reflections',[]);if(mine.length)$('#saved').innerHTML=`<div class="lbl">Your saved next steps</div>${mine.slice(-3).reverse().map(m=>`<div class="note" style="font-size:16px">${esc2(m.step)}<br><small style="font:500 12px Poppins;color:#E9CF8A">${esc2(m.deck)} · ${esc2(m.date)}</small></div>`).join('')}`;
+ stage.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>pull(b.dataset.deck))}
+function pull(deck){const C=DECKS[deck][Math.floor(Math.random()*DECKS[deck].length)];let step=0,ans='',move='';
+ show('<div id="rfbox"></div>');
+ const card=(label,inner,glow)=>`<div style="border:2px solid #C8A24E;border-radius:22px;padding:20px 16px;background:${glow?'radial-gradient(circle at 50% 0%,rgba(232,61,145,.5),#321827 70%)':'linear-gradient(160deg,#4A1D36,#171416)'};box-shadow:0 20px 40px -20px #000,0 0 ${glow?40:0}px rgba(232,61,145,.6);animation:fadein .5s ease">
+  <div class="qn">${label}</div>${inner}</div>`;
+ const paint=()=>{const box=$('#rfbox');
+  if(step===0){box.innerHTML=`<h2>${deck}</h2>${card('Card 1 · Reflect',`<h3 style="text-align:center;margin:10px 0 12px">${C.q}</h3><textarea id="ta" rows="4" style="width:100%;border-radius:12px;border:1px solid #C8A24E;background:#151214;color:#FBF3E6;font:16px Poppins;padding:10px" placeholder="Be honest. Only you can see this.">${esc2(ans)}</textarea>`)}<button class="btn" id="rn">Pull the next card</button>${backBtn()}`;
+   $('#rn').onclick=()=>{ans=$('#ta').value;step=1;paint()}}
+  else if(step===1){box.innerHTML=`<h2>${deck}</h2>${card('Card 2 · A way through',`<ul style="margin:10px 0;padding-left:20px">${C.r.map(x=>`<li style="margin:8px 0">${x}</li>`).join('')}</ul><div class="verse" style="margin-top:10px">${C.v[0]}<small>${C.v[1]}</small></div>`)}<button class="btn" id="rn">Pull your last card</button>${backBtn()}`;
+   $('#rn').onclick=()=>{step=2;paint()}}
+  else if(step===2){box.innerHTML=`<h2>${deck}</h2>${card('Card 3 · Your next step',`<h3 style="text-align:center;margin:10px 0 12px">What's one small step you'll take this week?</h3><input id="mv" style="width:100%;min-height:48px;border-radius:12px;border:1px solid #C8A24E;background:#151214;color:#FBF3E6;font:16px Poppins;padding:10px" placeholder="e.g. Tell one friend my idea by Friday" value="${esc2(move)}">`)}<button class="btn" id="rn">Reveal my affirmation ✨</button>${backBtn()}`;
+   $('#rn').onclick=()=>{move=$('#mv').value.trim();step=3;paint()}}
+  else{box.innerHTML=`<h2>Your card</h2>${card('Affirmation',`<div style="text-align:center;font:italic 500 clamp(24px,6vw,30px)/1.3 'Cormorant Garamond',serif;color:#FBF3E6;margin:14px 0">"${C.a}"</div>${move?`<div class="note" style="font-size:17px">My next step: ${esc2(move)}</div>`:''}`,true)}
+   ${shareBtn('My affirmation',C.a,deck+' deck · Pull a Card')}<button class="btn" id="rsave">Save to my steps</button><button class="btn ghost" id="rcopy">Copy my affirmation</button>
+   ${ctaCard('Go deeper on '+deck.toLowerCase(),'God\'s Access Academy workbooks walk you through it','academy')}<button class="btn ghost" id="ragain">Pull another deck</button>${backBtn()}<div class="msg" id="msg"></div>`;
+   addKeys(3);
+   $('#rsave').onclick=()=>{const m=store.get('reflections',[]);m.push({deck,step:move||C.a,date:new Date().toLocaleDateString()});store.set('reflections',m.slice(-20));say('Saved on this device. Come back and check it off. 💕')};
+   $('#rcopy').onclick=()=>{try{navigator.clipboard.writeText(C.a+' #GodsAccess').then(()=>say('Copied!'),()=>say('Long-press the card to copy.'))}catch(e){say('Long-press the card to copy.')}};
+   $('#ragain').onclick=reflect}};
+ paint()}
+
+/* ===== ROUND 3: boutique, streaks, spin, rewards, story cards ===== */
+const EARLY_GOAL=150, TEE_GOAL=500, EARLY_CODE='INNERCOURT';
+const today=()=>new Date().toISOString().slice(0,10);
+/* lifetime keys (never go down when you shop) */
+G.life=store.get('life',G.keys);
+const _addKeys=addKeys;
+addKeys=n=>{_addKeys(n);if(n>0){G.life+=n;store.set('life',G.life)}};
+
+/* --- daily streak + daily bonus --- */
+(function streak(){const last=store.get('lastDay',null),t=today();let s=store.get('streak',0);
+ if(last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);s=last===y?s+1:1;store.set('streak',s);store.set('lastDay',t);
+ G.dailyBonus=Math.min(s,7)*2;addKeys(G.dailyBonus)})();
+const streakPill=document.createElement('div');streakPill.className='pill';streakPill.setAttribute('aria-label','Daily streak');
+streakPill.textContent='🔥 '+store.get('streak',1);document.querySelector('.hud').insertBefore(streakPill,document.querySelector('.hud .pill'));
+
+/* --- story share cards (canvas) --- */
+const LOGO=new Image();LOGO.src='assets/logo.png';
+function storyCard(eyebrow,big,small,noLogo){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#5a2340');g.addColorStop(.5,'#321827');g.addColorStop(1,'#171416');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const r=x.createRadialGradient(540,700,50,540,700,700);r.addColorStop(0,'rgba(232,61,145,.55)');r.addColorStop(1,'rgba(232,61,145,0)');x.fillStyle=r;x.fillRect(0,0,1080,1920);
+ x.strokeStyle='#C8A24E';x.lineWidth=6;x.strokeRect(40,40,1000,1840);x.strokeStyle='rgba(233,207,138,.45)';x.lineWidth=2;x.strokeRect(60,60,960,1800);
+ for(let i=0;i<70;i++){const px=60+Math.random()*960,py=60+Math.random()*1800,s=2+Math.random()*5;x.fillStyle=Math.random()<.5?'#fff':'#E9CF8A';x.globalAlpha=.4+Math.random()*.6;x.beginPath();x.moveTo(px,py-s*2);x.lineTo(px+s*.5,py-s*.5);x.lineTo(px+s*2,py);x.lineTo(px+s*.5,py+s*.5);x.lineTo(px,py+s*2);x.lineTo(px-s*.5,py+s*.5);x.lineTo(px-s*2,py);x.lineTo(px-s*.5,py-s*.5);x.fill()}x.globalAlpha=1;
+ if(!noLogo&&LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,390,150,300,300*LOGO.naturalHeight/LOGO.naturalWidth);
+ x.textAlign='center';x.fillStyle='#E9CF8A';x.font='600 34px Poppins, sans-serif';x.fillText(eyebrow.toUpperCase().split('').join(String.fromCharCode(8202)),540,560);
+ const wrap=(t,f,max)=>{x.font=f;const out=[];let cur='';for(const w of t.split(' ')){const tt=(cur+' '+w).trim();if(x.measureText(tt).width>max&&cur){out.push(cur);cur=w}else cur=tt}out.push(cur);return out};
+ let sz=96,lines;do{lines=wrap(big,`italic 600 ${sz}px "Cormorant Garamond", serif`,880);sz-=6}while(lines.length*sz*1.15>760&&sz>50);
+ let y=960-lines.length*sz*1.15/2;x.fillStyle='#FBF3E6';x.shadowColor='rgba(232,61,145,.8)';x.shadowBlur=30;
+ for(const l of lines){x.font=`italic 600 ${sz}px "Cormorant Garamond", serif`;x.fillText(l,540,y+sz);y+=sz*1.15}x.shadowBlur=0;
+ if(small){x.fillStyle='#F7C6DE';x.font='500 38px Poppins, sans-serif';wrap(small,'500 38px Poppins, sans-serif',860).forEach((l,i)=>x.fillText(l,540,y+90+i*52))}
+ x.fillStyle='#E83D91';x.beginPath();x.roundRect(240,1610,600,110,55);x.fill();x.strokeStyle='#E9CF8A';x.lineWidth=4;x.stroke();
+ x.fillStyle='#fff';x.font='600 36px Poppins, sans-serif';x.fillText('PLAY FREE · LINK IN BIO',540,1678);
+ x.fillStyle='#E9CF8A';x.font='600 32px Poppins, sans-serif';x.fillText("@GODSACCESS · GOD'S ACCESS WORLD™",540,1800);
+ try{return c.toDataURL('image/png')}catch(e){return noLogo?'':storyCard(eyebrow,big,small,true)}}
+function showCard(eyebrow,big,small){const url=storyCard(eyebrow,big,small);const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="mbox"><img src="${url}" alt="Your story card"><p class="sub" style="margin:10px 0 0">Press and hold the picture to save it, then share it to your story and tag <b>@godsaccess</b> 💕</p><button class="btn" id="mclose">Done</button></div>`;
+ document.body.appendChild(m);m.querySelector('#mclose').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
+const shareBtn=(eyebrow,big,small)=>{const id='sh'+Math.random().toString(36).slice(2,7);setTimeout(()=>{const b=document.getElementById(id);if(b)b.onclick=()=>showCard(eyebrow,big,small)},0);return `<button class="btn green" id="${id}">📲 Make my story card</button>`};
+
+/* --- boutique --- */
+const SHOP=[
+ {id:'wp_standards',type:'wall',cost:15,name:'"My standards aren\'t too much"',text:'My standards aren\'t too much.'},
+ {id:'wp_chosen',type:'wall',cost:15,name:'"I am chosen and covered"',text:'I am chosen and covered.'},
+ {id:'wp_healed',type:'wall',cost:15,name:'"Healed, not hardened"',text:'Healed, not hardened.'},
+ {id:'wp_access',type:'wall',cost:20,name:'"Know your worth. Guard your access."',text:'Know your worth. Guard your access.'},
+ {id:'wp_favor',type:'wall',cost:20,name:'"Favor looks good on me"',text:'Favor looks good on me.'},
+ {id:'lk_yacht',type:'look',cost:30,name:'Yacht day look',img:'assets/yacht3.jpg'},
+ {id:'lk_sisters',type:'look',cost:30,name:'Sisters on the yacht',img:'assets/yacht2.jpg'},
+ {id:'lk_warehouse',type:'look',cost:25,name:'Warehouse boss look',img:'assets/warehouse.jpg'},
+ {id:'lk_truck',type:'look',cost:25,name:'Black truck pull-up',img:'assets/truck.jpg'},
+ {id:'lk_patio',type:'look',cost:25,name:'Patio iced tea moment',img:'assets/patio.jpg'}];
+function wallpaper(text,noLogo){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#E83D91');g.addColorStop(.45,'#5a2340');g.addColorStop(1,'#171416');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ for(let i=0;i<90;i++){x.fillStyle=Math.random()<.5?'rgba(255,255,255,.8)':'rgba(233,207,138,.8)';x.beginPath();x.arc(Math.random()*1080,Math.random()*1920,1+Math.random()*3.5,0,7);x.fill()}
+ x.textAlign='center';x.fillStyle='#FBF3E6';x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=20;
+ const words=text.split(' ');const lines=[];let cur='';x.font='italic 600 110px "Cormorant Garamond", serif';for(const w of words){const t=(cur+' '+w).trim();if(x.measureText(t).width>880&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);
+ let y=1150-lines.length*62;for(const l of lines){x.fillText(l,540,y);y+=125}x.shadowBlur=0;
+ if(!noLogo&&LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,440,1540,200,200*LOGO.naturalHeight/LOGO.naturalWidth);
+ try{return c.toDataURL('image/png')}catch(e){return noLogo?'':wallpaper(text,true)}}
+function boutique(){const owned=store.get('shop',[]);
+ const item=it=>{const has=owned.includes(it.id);return `<div style="border:1.5px solid ${has?'#3E8E6B':'#C8A24E'};border-radius:16px;overflow:hidden;background:rgba(255,255,255,.04)">
+  <div style="aspect-ratio:3/4;background:${it.type==='wall'?'linear-gradient(160deg,#E83D91,#5a2340 50%,#171416)':'#151214'};display:grid;place-items:center;padding:8px;${it.type==='look'&&!has?'filter:blur(6px) brightness(.7)':''}">
+   ${it.type==='look'?`<img src="${it.img}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<span style="font:italic 600 18px/1.2 'Cormorant Garamond',serif;color:#FBF3E6;text-align:center">${esc2(it.text)}</span>`}</div>
+  <div style="padding:8px"><div style="font-size:13px;line-height:1.3;min-height:34px">${esc2(it.name)}</div>
+  <button class="btn ${has?'green':''}" data-buy="${it.id}" style="min-height:40px;margin-top:6px;font-size:13px">${has?(it.type==='wall'?'Get wallpaper':'View look'):'🔑 '+it.cost}</button></div></div>`};
+ show(`<h2>The Access Boutique</h2><p class="sub">Spend your keys on phone wallpapers and her looks. You have <b>${G.keys}</b> keys.</p>
+  <div class="lbl">Phone wallpapers</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px">${SHOP.filter(i=>i.type==='wall').map(item).join('')}</div>
+  <div class="lbl">Her looks</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px">${SHOP.filter(i=>i.type==='look').map(item).join('')}</div>
+  <div class="msg" id="msg"></div>${backBtn()}`);
+ stage.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=SHOP.find(s=>s.id===b.dataset.buy),own=store.get('shop',[]);
+  if(!own.includes(it.id)){if(G.keys<it.cost)return say(`You need ${it.cost-G.keys} more keys. Play a game to earn them! 💪🏾`);
+   G.keys-=it.cost;keysEl.textContent=G.keys;store.set('keys',G.keys);own.push(it.id);store.set('shop',own);boutique();return say(`Unlocked! Tap it to ${it.type==='wall'?'get your wallpaper':'see the look'}.`)}
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="mbox"><img src="${it.type==='wall'?wallpaper(it.text):it.img}" alt="${esc2(it.name)}"><p class="sub" style="margin:10px 0 0">${it.type==='wall'?'Press and hold to save, then set it as your lock screen 💕':'One of her looks from the God\'s Access world ✨'}</p><button class="btn" id="mclose">Done</button></div>`;
+  document.body.appendChild(m);m.querySelector('#mclose').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}})}
+
+/* --- daily spin --- */
+const SPIN=[['+5 keys',5],['A verse',0,'"The LORD is my shepherd; I shall not want."','Psalm 23:1'],['+10 keys',10],['An affirmation',0,'"I am allowed to take up space."','God\'s Access'],['+3 keys',3],['A verse',0,'"Strength and honour are her clothing; and she shall rejoice in time to come."','Proverbs 31:25'],['+15 keys',15],['An affirmation',0,'"What is for me will not miss me."','God\'s Access']];
+function spin(){const done=store.get('spinDay',null)===today();
+ const seg=SPIN.map((s,i)=>{const a0=i/8*Math.PI*2-Math.PI/2,a1=(i+1)/8*Math.PI*2-Math.PI/2,r=140;
+  const p=`M150 150L${150+r*Math.cos(a0)} ${150+r*Math.sin(a0)}A${r} ${r} 0 0 1 ${150+r*Math.cos(a1)} ${150+r*Math.sin(a1)}z`;const am=(a0+a1)/2;
+  return `<path d="${p}" fill="${i%2?'#E83D91':'#4A1D36'}" stroke="#E9CF8A" stroke-width="2"/><text x="${150+92*Math.cos(am)}" y="${150+92*Math.sin(am)}" fill="#FBF3E6" font-family="Poppins" font-weight="600" font-size="12" text-anchor="middle" dominant-baseline="middle" transform="rotate(${am*180/Math.PI+90} ${150+92*Math.cos(am)} ${150+92*Math.sin(am)})">${s[0]}</text>`}).join('');
+ show(`<h2>Daily Spin</h2><p class="sub">${done?'You already spun today. Come back tomorrow, Queen! 👑':'One free spin every day.'}</p>
+  <div style="position:relative;width:min(100%,320px);margin:0 auto"><svg viewBox="0 0 300 300" id="wheel" style="width:100%;transition:transform 3.6s cubic-bezier(.17,.67,.2,1)">${seg}<circle cx="150" cy="150" r="22" fill="#C8A24E" stroke="#fff3c4" stroke-width="3"/></svg>
+  <svg viewBox="0 0 40 40" style="position:absolute;left:50%;top:-6px;width:36px;transform:translateX(-50%)"><path d="M20 38 6 6h28z" fill="#E9CF8A" stroke="#fff" stroke-width="2"/></svg></div>
+  <button class="btn" id="spinb" ${done?'disabled style="opacity:.5"':''}>Spin</button><div id="end"></div>${backBtn()}`);
+ if(done)return;$('#spinb').onclick=()=>{$('#spinb').disabled=true;store.set('spinDay',today());const k=Math.floor(Math.random()*8);
+  const rot=360*5+(360-(k*45+22.5));$('#wheel').style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{const s=SPIN[k];if(s[1])addKeys(s[1]);
+   $('#end').innerHTML=s[1]?`<div class="verse">You won ${s[1]} keys! 🔑<small>Spend them in the Access Boutique</small></div>`:`<div class="verse">${s[2]}<small>${s[3]}</small></div>${shareBtn('Today\'s word',s[2].replace(/"/g,''),s[3])}`},3700)}}
+
+/* --- rewards (early access + free tee) --- */
+/* verifiable tee codes: GA-XXXXX-CCC, CCC is a check made from XXXXX */
+const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const teeCheck=r=>{let h=2166136261;for(const ch of r+'|guard-your-access|drop-one'){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}let o='';for(let i=0;i<3;i++){o+=AB[h%AB.length];h=Math.floor(h/AB.length)}return o};
+const makeTeeCode=()=>{let r='';for(let i=0;i<5;i++)r+=AB[Math.floor(Math.random()*AB.length)];return 'GA-'+r+'-'+teeCheck(r)};
+function rewards(){const life=G.life,e=Math.min(100,life/EARLY_GOAL*100),t=Math.min(100,life/TEE_GOAL*100);
+ let code=store.get('teeCode',null);if(life>=TEE_GOAL&&!(code&&/^GA-[A-Z2-9]{5}-[A-Z2-9]{3}$/.test(code))){code=makeTeeCode();store.set('teeCode',code)}
+ show(`<h2>Rewards</h2><p class="sub">Every key you've ever earned counts here (shopping doesn't lower it). You've earned <b>${life}</b> keys.</p>
+  <div class="card" style="display:block;cursor:default"><h3>👑 Inner Court early access</h3><small>Earn ${EARLY_GOAL} keys to unlock an early-access code for Drop One.</small><div class="bar"><b style="width:${e}%"></b></div>
+   ${life>=EARLY_GOAL?`<div class="verse">Your code: <b style="color:#ff5fae">${EARLY_CODE}</b><small>Join the drop list and use it when Drop One opens</small></div>${ctaCard('Claim your early access','Join the drop list now so you\'re first in line','drop')}`:`<p class="fine" style="text-align:left">${EARLY_GOAL-life} keys to go</p>`}</div>
+  <div class="card" style="display:block;cursor:default;margin-top:10px"><h3>💎 Free Tee Challenge</h3><small>Earn ${TEE_GOAL} keys to enter for a free rhinestone faith tee from Drop One.</small><div class="bar"><b style="width:${t}%"></b></div>
+   ${code?`<div class="verse">You qualified! Your entry code: <b style="color:#ff5fae">${code}</b><small>1. Screenshot this · 2. Join the drop list · 3. DM it to @godsaccess</small></div>${ctaCard('Step 2: join the drop list','So we can reach you if you win','drop')}`:`<p class="fine" style="text-align:left">${TEE_GOAL-life} keys to go</p>`}
+   <p class="fine" style="text-align:left">No purchase necessary. Limited number of free tees. Entries are checked by God's Access before any prize is sent, and one prize per person. Full rules at godsaccess.com.</p></div>
+  ${backBtn()}`)}
+
+/* --- daily featured game: 2x keys --- */
+
+/* ===== FLAG TOSS (red flags vs green flags, 5 rounds of 10) ===== */
+const FT_BANK=[
+ ['Takes hours to text back, but he\'s always online.',1,'If he can scroll, he can reply. Interest shows up in small things.'],
+ ['Doesn\'t text you back the same day.',1,'A whole day of silence is an answer. Consistent men communicate.'],
+ ['Only texts you late at night.',1,'Late-night-only attention usually wants access, not you.'],
+ ['Never wants to talk on the phone.',1,'Hiding behind texts keeps you at arm\'s length on purpose.'],
+ ['You only see him on the weekends.',1,'Weekend-only can mean you\'re a part-time plan. Ask why.'],
+ ['Is "always working" but never makes time for you.',1,'Busy men still make time for what matters to them.'],
+ ['Has never taken you out on a real date.',1,'Netflix at his place isn\'t courting. You deserve to be pursued.'],
+ ['Won\'t post you or introduce you to anyone.',1,'Being hidden is a sign you\'re not the plan.'],
+ ['Calls all his exes "crazy."',1,'The common denominator in every story is him.'],
+ ['Gets mad when you ask simple questions.',1,'Honest men don\'t fear honest questions.'],
+ ['Love-bombs you, then disappears for days.',1,'Hot and cold is a cycle, not a connection.'],
+ ['Wants girlfriend benefits but "isn\'t looking for anything serious."',1,'Believe the first half. Don\'t give a title\'s worth to no title.'],
+ ['Checks your phone but hides his.',1,'Rules for you, secrets for him. That\'s control.'],
+ ['Makes fun of your faith or your church.',1,'Disrespect for your God is disrespect for you.'],
+ ['Pushes after you already said no.',1,'Your no is a full sentence. Pressure is a warning.'],
+ ['Wants you to cut off your friends.',1,'Isolation is how control starts.'],
+ ['Only reaches out when he needs something.',1,'You\'re not a resource. You\'re a person.'],
+ ['Never asks about your day or your dreams.',1,'If he\'s not curious about you, he\'s not invested in you.'],
+ ['Keeps "borrowing" money and never pays it back.',1,'Guard your access, and your wallet.'],
+ ['His plans change last minute, every time.',1,'One time is life. Every time is a pattern.'],
+ ['Is rude to the waiter.',1,'How he treats people who serve him is how he\'ll treat you later.'],
+ ['Says "you\'re too sensitive" when you\'re hurt.',1,'Your feelings aren\'t the problem. Dismissing them is.'],
+ ['His words and actions never match.',1,'Watch the fruit, not the speech.'],
+ ['Doesn\'t want you to meet his family.',1,'A man with a future plan wants you in it.'],
+ ['Brings up your past to win arguments.',1,'Love covers. It doesn\'t keep score.'],
+ ['Gets jealous when you shine.',1,'The right man claps the loudest when you win.'],
+ ['Is still "best friends" with the ex he says he\'s over.',1,'Closed doors don\'t need daily visits.'],
+ ['Only compliments your body, never your mind.',1,'You\'re more than a view. Look for a man who sees all of you.'],
+ ['Never apologizes. Ever.',1,'No accountability means no growth.'],
+ ['Crosses your boundaries and calls it "a joke."',1,'A joke at your expense twice is a choice.'],
+ ['Loves God and lives it, not just says it.',0,'Faith you can see in how he treats people.'],
+ ['Plans the date and takes you out to dinner.',0,'Effort and intention. That\'s courting.'],
+ ['Asks about your goals and remembers them.',0,'Genuine interest is a green flag every time.'],
+ ['Calls just to hear your voice.',0,'He chooses closeness on purpose.'],
+ ['Respects your "no" the first time.',0,'Safety and respect go together.'],
+ ['Introduces you to his friends and family.',0,'You\'re not hidden. You\'re honored.'],
+ ['Texts "good morning" and means it.',0,'Small, steady effort says a lot.'],
+ ['Prays with you and for you.',0,'A covering, not just a crush.'],
+ ['Shows up when he says he will.',0,'Consistency is the love language of a grown man.'],
+ ['Is kind and patient with your children.',0,'A good man loves what you love most.'],
+ ['Apologizes and actually changes.',0,'Real repentance has fruit.'],
+ ['Is the same man every week.',0,'Consistent, not confusing. That\'s peace.'],
+ ['Supports your business and your dreams.',0,'He builds with you, not against you.'],
+ ['Treats his mother and strangers with respect.',0,'Respect is his character, not a performance.'],
+ ['Tells you when plans change.',0,'Communication protects your peace.'],
+ ['Makes you feel safe, not anxious.',0,'Peace is a sign. Anxiety is a sign too.'],
+ ['Has a plan for his life and works it.',0,'Vision attracts vision.'],
+ ['Protects your name when you\'re not around.',0,'Loyalty in private is the real test.'],
+ ['Encourages your walk with God.',0,'He points you closer to God, not away.'],
+ ['Shows genuine interest in your world.',0,'He asks, listens and follows up. That\'s a keeper.']];
+const FT_VERSES=[['"Ye shall know them by their fruits."','Matthew 7:16'],['"Keep thy heart with all diligence; for out of it are the issues of life."','Proverbs 4:23'],['"Beloved, believe not every spirit, but try the spirits whether they are of God."','1 John 4:1'],['"Can two walk together, except they be agreed?"','Amos 3:3'],['"Who can find a virtuous woman? for her price is far above rubies."','Proverbs 31:10']];
+const FT_DART=`<svg viewBox="0 0 30 96" width="26" height="84"><path d="M15 0l4 14h-8z" fill="#e8e8ef"/><rect x="13" y="13" width="4" height="50" rx="2" fill="#E9CF8A"/><rect x="12" y="38" width="6" height="14" rx="2" fill="#c8a24e"/><path d="M15 60 3 92l12-8 12 8z" fill="#E83D91" stroke="#fff" stroke-width="1.5"/></svg>`;
+function flagtoss(level=0,pool=null){const ROUNDS=5,PER=10;
+ if(!pool){const r=shuffle(FT_BANK.filter(c=>c[1])),g=shuffle(FT_BANK.filter(c=>!c[1]));pool=[];for(let i=0;i<ROUNDS;i++)pool.push(...shuffle([...r.slice(i*6,i*6+6),...g.slice(i*4,i*4+4)]))}
+ const cards=pool.slice(level*PER,level*PER+PER);let i=0,right=0,streak=0,busy=false,timer=null;
+ show(`<h2>Flag Toss</h2><div class="qn">Round ${level+1} of ${ROUNDS} · catch it early</div>
+  <p class="sub">A card flips on the castle wall. <b>Red flag?</b> Throw the dart. <b>Green flag?</b> Let it shine.</p>
+  <div class="ftwall" id="ftw"><span class="ftsc l">🕯️</span><span class="ftsc r">🕯️</span><div class="ftarch"></div>
+   <div class="ftcard" id="ftc"><div class="ftf ftback"><span>♛</span><b>?</b></div><div class="ftf ftfront"><small id="ftn"></small><p id="ftt"></p><em>red flag or green flag?</em></div></div>
+   <div class="ftdart" id="ftd">${FT_DART}</div><div class="fttime"><i id="fti"></i></div></div>
+  <div class="ftbtns" id="ftb"><button class="btn ftred" id="ftthrow">🎯 Throw the dart</button><button class="btn ftgreen" id="ftpass">💚 Let it shine</button></div>
+  <div id="ftv"></div><div id="end"></div>`);
+ stopFn=()=>clearTimeout(timer);
+ const C=$('#ftc'),D=$('#ftd');
+ const deal=()=>{busy=true;C.className='ftcard';D.className='ftdart';D.style.transform='';$('#ftv').innerHTML='';
+  $('#ftn').textContent=`card ${i+1} of ${PER}`;$('#ftt').textContent=cards[i][0];$('#ftb').style.visibility='visible';
+  const bar=$('#fti');bar.style.transition='none';bar.style.width='100%';
+  setTimeout(()=>{C.classList.add('flip');setTimeout(()=>{busy=false;bar.style.transition='width 12s linear';bar.style.width='0%';timer=setTimeout(()=>choose(false,true),12000)},600)},350)};
+ const choose=(threw,late)=>{if(busy)return;busy=true;clearTimeout(timer);const bar=$('#fti');bar.style.transition='none';bar.style.width=getComputedStyle(bar).width;
+  const [txt,red,why]=cards[i],ok=threw===!!red;
+  const finish=()=>{if(ok){right++;streak++;addKeys(2+(streak>=3?1:0))}else streak=0;
+   C.classList.add(threw?'hit':'kept',ok?'good':'bad');
+   const head=red?(threw?'🎯 Caught it early!':(late?'⏳ Too slow, it slipped by.':'🚩 That one slipped by.')):(threw?'Oops, that\'s a green flag.':'💚 Green flag, keep him in view.');
+   $('#ftv').innerHTML=`<div class="ftverd ${ok?'ok':'no'}"><b>${head}</b><span>${red?'Red flag':'Green flag'}: ${why}</span>${ok?`<small>+${2+(streak>=3?1:0)} keys${streak>=3?' · '+streak+' in a row!':''}</small>`:''}</div><button class="btn" id="ftnext">${i<PER-1?'Next card':'See my results'}</button>`;
+   $('#ftb').style.visibility='hidden';$('#ftnext').onclick=()=>{i++;i<PER?deal():done()};$('#ftnext').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  if(threw){const w=$('#ftw').getBoundingClientRect(),c=C.getBoundingClientRect(),d=D.getBoundingClientRect();
+   const dy=(c.top+26)-(d.top);D.classList.add('fly');D.style.transform=`translate(calc(-50% + 70px),${dy}px) rotate(10deg)`;setTimeout(()=>{C.classList.add('thunk');finish()},380)}
+  else finish()};
+ const done=()=>{const V=FT_VERSES[level%FT_VERSES.length],last=level===ROUNDS-1,bonus=right>=8?3:0;if(bonus)addKeys(bonus);
+  const best=store.get('ft_best',0);if(right>best)store.set('ft_best',right);
+  const msg=right>=9?'Discernment on point, Queen. You see it before it costs you.':right>=7?'Sharp eyes! A few almost slipped by. Keep watching the fruit.':right>=5?'You\'re learning. Patterns show up early when you\'re looking.':'No shame, Queen. Now you know what to watch for.';
+  $('#ftw').style.display='none';$('#ftb').style.display='none';$('#ftv').innerHTML='';
+  $('#end').innerHTML=`<div class="verse">${right} of ${PER} called right${bonus?` · +${bonus} bonus keys`:''}<br><span style="font-size:16px">${msg}</span><small>Best on this phone: ${Math.max(best,right)} of ${PER}</small></div>
+   <div class="verse">${V[0]}<small>${V[1]}</small></div>
+   ${shareBtn('Flag Toss','I called '+right+' of '+PER+' flags right.','Can you catch the red flags early?')}
+   ${ctaCard('Guard Your Access workbook','Learn to spot patterns early and protect your peace','academy')}
+   ${last?`<button class="btn" data-act="replay" data-g="flagtoss">Play again with new cards</button>`:`<button class="btn" id="nextlvl">Next round</button>`}${backBtn()}`;
+  if(!last)$('#nextlvl').onclick=()=>flagtoss(level+1,pool)};
+ $('#ftthrow').onclick=()=>choose(true);$('#ftpass').onclick=()=>choose(false);C.onclick=()=>{if(C.classList.contains('flip'))choose(true)};
+ deal()}
+
+const FEAT_IDS=['flagtoss','runner','keyquest','crown','studio','rush','match','lockdrop','hiddenworth','worthcards','micmoment','wyr','reflect'];
+const FEATURED=FEAT_IDS[dayKey()%FEAT_IDS.length];
+const _addKeys2=addKeys;addKeys=n=>_addKeys2(n>0&&WHERE===FEATURED?n*2:n);
+/* ===== ROUTER ===== */
+const PLAY={story:()=>{G.step=0;G.meters={worth:50,peace:50,vision:50};story()},studio,rush,runner,match,wyr,lockdrop,keyquest,hiddenworth,crown,worthcards,micmoment,reflect,flagtoss,boutique,spin,rewards};
+$('#home').onclick=home;
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ch],[data-play],[data-act]');if(!b)return;
+ if(b.dataset.go){WHERE=b.dataset.go;PLAY[b.dataset.go]();return}
+ if(b.dataset.ch){choose(+b.dataset.ch);return}
+ if(b.dataset.play){WHERE=b.dataset.play;G.ret=()=>{G.step++;story()};PLAY[b.dataset.play]();return}
+ const a=b.dataset.act;
+ if(a==='next'){G.step++;story()}
+ else if(a==='ret'){const r=G.ret;G.ret=null;r()}
+ else if(a==='home')home();
+ else if(a==='replay'){WHERE=b.dataset.g;const r=G.ret;PLAY[b.dataset.g]();G.ret=r}});
+home();
+try{if('serviceWorker' in navigator&&window.top===window.self&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
