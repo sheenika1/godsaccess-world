@@ -25,6 +25,12 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#5a2340,var(--plum) 45%,var(--ink));color:var(--pearl);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:560px;margin:0 auto;padding:14px 12px 36px}
+.mission{margin:12px 0 4px;padding:14px 14px 12px;border:1.5px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,rgba(232,61,145,.16),rgba(50,24,39,.6));text-align:center}
+.mission .mk{font:600 13px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.mission p{margin:0 0 10px;font-size:15px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mchips span{font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(243,233,220,.1);border:1px solid rgba(200,162,78,.55)}
+.mmusic{margin-top:10px;background:none;border:0;color:var(--gold2);font:500 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .hud{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .brand{flex:1;font:600 22px/1 'Cormorant Garamond',serif;color:var(--gold2);background:none;border:0;text-align:left;padding:0;cursor:pointer}
 .pill{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid var(--gold);border-radius:999px;padding:6px 12px;font-weight:600;color:var(--gold2);font-size:14px}
@@ -271,7 +277,10 @@ const GAMES=[
  {id:'flagtoss',t:'Flag Toss',d:'Red flag or green flag? Throw the dart and catch it early.',img:null,ic:'F'},
  {id:'purpose',t:'Purpose Reveal',d:'Collect 7 keys, break the seal and discover your purpose type.',img:null,ic:'P'},
  {id:'crossroads',t:'Crossroads Run',d:'Pick the right path at every fork before the Old Pattern catches you.',img:null,ic:'X'}];
-function home(){WHERE='home';G.ret=null;G.cat=null;show(`<button class="coverbtn" data-go="story" aria-label="God's Access World: tap to play"><img src="assets/cover.jpg" alt="God's Access World cover: tap to play"></button>
+function home(){WHERE='home';G.ret=null;G.cat=null;show(`<button class="coverbtn" data-go="story" aria-label="God's Access World: tap to play"><img src="cover.jpg" alt="God's Access World cover: tap to play"></button>
+  <div class="mission"><div class="mk">Women empowerment games</div><p>Every game here is made to help you <b>know your worth</b>, play by play.</p>
+   <div class="mchips"><span>👑 Boost your self-esteem</span><span>🛡️ Guard your heart &amp; your access</span><span>🚩 Block the red flags</span></div>
+   <button class="mmusic" type="button">🎵 Tap for Nik the Lyricist music</button></div>
  ${G.dailyBonus?`<div class="note" style="font-size:17px">🔥 Day ${store.get('streak',1)} streak! +${G.dailyBonus} bonus keys for coming back.</div>`:''}
  <div class="today" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><button data-go="map"><span>🗺️</span>Map</button><button data-go="crownhub"><span>👑</span>Quests</button><button data-go="spin"><span>🎡</span>Spin</button><button data-go="boutique"><span>🛍️</span>Shop</button><button data-go="rewards"><span>🎁</span>Rewards</button></div>
  ${(()=>{const f=GAMES.find(g=>g.id===FEATURED)||GAMES[0];return `<button class="featbtn" data-go="${f.id}"><span class="fs">⭐</span><span><small>TODAY'S FEATURED GAME · 2× KEYS</small><b>${f.t}</b><small>${f.d}</small></span></button>`})()}
@@ -1757,6 +1766,7 @@ setInterval(()=>Snd.sync(),500);
 {const sb=document.createElement('button');sb.className='pill';sb.id='snd';sb.style.cursor='pointer';sb.setAttribute('aria-label','Music on or off');const paint=()=>sb.textContent=Snd.muted?'🔇':'🔊';paint();
  sb.onclick=()=>{Snd.unlock();Snd.muted=!Snd.muted;store.set('muted',Snd.muted);paint();if(Snd.muted)Snd.a.pause();else{Snd.a.volume=.55;Snd.a.play().catch(()=>{})}};
  document.querySelector('.hud').insertBefore(sb,document.querySelector('.hud .pill'))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mmusic');if(!b)return;Snd.unlock();if(Snd.muted){Snd.muted=false;store.set('muted',false);const t=document.getElementById('snd');if(t)t.textContent='🔊'}Snd.a.volume=.55;Snd.a.play().catch(()=>{});b.textContent='🎵 Music on · tap 🔊 at the top to mute'});
 new MutationObserver(ms=>{let ok=false,no=false;for(const m of ms){const t=m.target;if(!t.classList)continue;if(t.classList.contains('no'))no=true;else if(t.classList.contains('ok'))ok=true}if(no)Snd.bad();else if(ok)Snd.good()}).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
 
 /* ===== HER LOOK (carries into the running games) ===== */
