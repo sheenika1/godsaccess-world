@@ -1738,7 +1738,7 @@ const MUSIC_FOR={home:'ultimate-glow-up',map:'ultimate-glow-up',crownhub:'self-l
 const Snd={muted:store.get('muted',false),on:false,cur:null,a:new Audio(),ctx:null,
  want(){const w=WHERE||'home';if(MUSIC_FOR[w])return MUSIC_FOR[w];const c=CATS.find(c=>c.g.includes(w));return c?MUSIC_FOR['cat_'+c.id]:'ultimate-glow-up'},
  sync(){if(!this.on)return;const t=this.want();if(t===this.cur){if(this.muted&&!this.a.paused)this.a.pause();if(!this.muted&&this.a.paused)this.a.play().catch(()=>{});return}
-  const a=this.a,go=()=>{this.cur=t;a.src='music/'+t+'.mp3';a.loop=true;a.volume=0;if(!this.muted)a.play().then(()=>this.fade(.55)).catch(()=>{});toast('🎵 Nik the Lyricist · '+TRACKS[t])};
+  const a=this.a,go=()=>{this.cur=t;a.src=t+'.mp3';a.loop=true;a.volume=0;if(!this.muted)a.play().then(()=>this.fade(.55)).catch(()=>{});toast('🎵 Nik the Lyricist · '+TRACKS[t])};
   if(this.cur&&!a.paused)this.fade(0,go);else go()},
  fade(to,cb){const a=this.a;clearInterval(this.fi);this.fi=setInterval(()=>{const v=a.volume+(to>a.volume?.05:-.07);if((to>a.volume&&v>=to)||(to<=a.volume&&v<=to)){a.volume=Math.max(0,Math.min(1,to));clearInterval(this.fi);cb&&cb();return}a.volume=Math.max(0,Math.min(1,v))},60)},
  unlock(){if(this.on)return;this.on=true;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}this.sync()},
@@ -2003,6 +2003,65 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ch]
 home();
 try{if('serviceWorker' in navigator&&window.top===window.self&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
+</script>
+
+<!-- Email gate: asks for an email once before game links open; adds them to Shopify as a subscriber tagged "game" -->
+<style>
+#gaGate{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(23,20,23,.72);padding:18px}
+#gaGate.on{display:flex}
+#gaGate .box{background:#321827;border:2px solid #C8A24E;border-radius:22px;max-width:360px;width:100%;padding:24px 20px 18px;text-align:center;color:#F3E9DC;font-family:inherit;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#gaGate h3{margin:4px 0 6px;font-size:22px;color:#F3E9DC}
+#gaGate p{margin:0 0 14px;font-size:14px;line-height:1.45;color:#F3E9DC;opacity:.92}
+#gaGate input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1.5px solid #C8A24E;background:#F3E9DC;color:#171416;font-size:16px;margin-bottom:10px}
+#gaGate button.go{width:100%;padding:13px;border:0;border-radius:12px;background:#E83D91;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#gaGate .later{display:inline-block;margin-top:12px;font-size:13px;color:#C8A24E;background:none;border:0;cursor:pointer;text-decoration:underline}
+#gaGate .err{color:#ffb3d4;font-size:13px;min-height:16px;margin:-4px 0 6px}
+#gaGate .fine{font-size:11px;opacity:.7;margin-top:10px}
+</style>
+<div id="gaGate" role="dialog" aria-modal="true" aria-labelledby="gaGateT"><div class="box">
+ <div style="font-size:30px">💎</div>
+ <h3 id="gaGateT">Unlock your free gift</h3>
+ <p>Get the free <b>Faith Before Everything</b> 30-day devotional + <b>10% off</b>, and first dibs on Drop One.</p>
+ <form id="gaGateF" novalidate>
+  <input id="gaGateE" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+  <div class="err" id="gaGateErr"></div>
+  <button class="go" type="submit">Send my gift &amp; continue</button>
+ </form>
+ <button class="later" type="button" id="gaGateL">Maybe later</button>
+ <div class="fine">You'll get emails from God's Access. Unsubscribe anytime.</div>
+</div></div>
+<iframe name="gaGateSink" style="display:none" title="signup"></iframe>
+<form id="gaGateShop" method="post" action="https://godsaccess.com/contact#contact_form" target="gaGateSink" accept-charset="UTF-8" style="display:none">
+ <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
+ <input type="hidden" name="contact[tags]" value="newsletter,game">
+ <input type="hidden" name="contact[email]" id="gaGateShopE">
+</form>
+<script>
+(function(){
+ const K='ga_gate';let pending=null;
+ const st=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
+ const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+ let session=false; // "maybe later" only lasts until they reload
+ const gate=document.getElementById('gaGate'),E=document.getElementById('gaGateE'),err=document.getElementById('gaGateErr');
+ const go=()=>{const u=pending;pending=null;gate.classList.remove('on');if(u)window.open(u,'_blank','noopener')};
+ document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  let u;try{u=new URL(a.href,location.href)}catch(_){return}
+  if(!/(^|\.)godsaccess\.com$/.test(u.hostname)||u.hostname.startsWith('play.'))return;
+  if(u.pathname.startsWith('/pages/the-drop'))return; // drop page already has its own signup
+  if(st()==='joined'||session)return;
+  e.preventDefault();pending=u.href;err.textContent='';gate.classList.add('on');setTimeout(()=>E.focus(),50);
+ },true);
+ document.getElementById('gaGateF').addEventListener('submit',e=>{
+  e.preventDefault();const v=E.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Please enter a valid email.';return}
+  document.getElementById('gaGateShopE').value=v;
+  try{document.getElementById('gaGateShop').submit()}catch(_){}
+  set('joined');go();
+ });
+ document.getElementById('gaGateL').addEventListener('click',()=>{session=true;go()});
+ gate.addEventListener('click',e=>{if(e.target===gate){pending=null;gate.classList.remove('on')}});
+})();
 </script>
 </body>
 </html>
