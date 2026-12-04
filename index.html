@@ -25,12 +25,6 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#5a2340,var(--plum) 45%,var(--ink));color:var(--pearl);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:560px;margin:0 auto;padding:14px 12px 36px}
-.mission{margin:12px 0 4px;padding:14px 14px 12px;border:1.5px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,rgba(232,61,145,.16),rgba(50,24,39,.6));text-align:center}
-.mission .mk{font:600 13px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
-.mission p{margin:0 0 10px;font-size:15px}
-.mchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.mchips span{font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(243,233,220,.1);border:1px solid rgba(200,162,78,.55)}
-.mmusic{margin-top:10px;background:none;border:0;color:var(--gold2);font:500 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .hud{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .brand{flex:1;font:600 22px/1 'Cormorant Garamond',serif;color:var(--gold2);background:none;border:0;text-align:left;padding:0;cursor:pointer}
 .pill{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid var(--gold);border-radius:999px;padding:6px 12px;font-weight:600;color:var(--gold2);font-size:14px}
@@ -227,6 +221,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 .today button{font-size:11.5px!important;padding:8px 2px!important}
 #gatoast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,30px);opacity:0;transition:.35s;background:rgba(23,20,22,.92);border:1px solid #C8A24E;color:#F3E9DC;font:500 13px Poppins,sans-serif;padding:9px 16px;border-radius:999px;z-index:99;pointer-events:none;white-space:nowrap}
 #gatoast.on{opacity:1;transform:translate(-50%,0)}
+.friday{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:18px;border:1.5px dashed var(--gold);background:rgba(233,207,138,.08)}.friday>span{font-size:26px}.friday b{display:block;font:700 19px 'Cormorant Garamond',serif;color:#E9CF8A}.friday small{font-size:12.5px;opacity:.85}
+.icjoin{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:13px 16px;border-radius:18px;border:1.5px solid var(--gold);background:linear-gradient(135deg,#4A1D36,#321827);color:var(--pearl);text-align:left;cursor:pointer;font-family:Poppins,sans-serif}.icjoin>span:first-child{font-size:28px;color:#E9CF8A}.icjoin b{display:block;font:700 20px 'Cormorant Garamond',serif;color:#E9CF8A}.icjoin small{font-size:12.5px;opacity:.85}
+.icbox{width:min(400px,100%);background:linear-gradient(160deg,#4A1D36,#321827);border:1.5px solid #E9CF8A;border-radius:24px;padding:22px 20px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.ic-crown{font-size:40px;color:#E9CF8A;line-height:1}
+.icin{width:100%;box-sizing:border-box;min-height:50px;border-radius:999px;border:1.5px solid #E9CF8A;background:rgba(255,255,255,.08);color:#FBF3E6;padding:0 18px;font:500 16px Poppins,sans-serif;margin-bottom:10px}.icin::placeholder{color:rgba(251,243,230,.6)}
+.iclater{background:none;border:0;color:rgba(251,243,230,.7);font:500 13px Poppins,sans-serif;text-decoration:underline;margin-top:10px;cursor:pointer}
+.offerwrap{margin:4px 0 10px}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.worlds a{display:block;padding:14px 12px;border-radius:18px;border:1.5px solid #E9CF8A;background:linear-gradient(150deg,#4A1D36,#321827);color:#FBF3E6;text-decoration:none;text-align:center}.worlds span{font-size:28px;display:block}.worlds b{display:block;font:700 20px 'Cormorant Garamond',serif;color:#E9CF8A;margin-top:4px}.worlds small{font-size:12px;opacity:.85}
 </style>
 </head>
 <body>
@@ -245,8 +246,8 @@ const DROP_URL='https://godsaccess.com/pages/the-drop';
 const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const tag=(u,where,what)=>u+(u.includes('?')?'&':'?')+'utm_source=gods_access_world&utm_medium=game&utm_campaign='+where+'&utm_content='+slug(what);
 let WHERE='home';
-const LINKS={academy:[ACADEMY_URL,'See the courses'],check:[DROP_URL,'Join the drop list'],drop:[DROP_URL,'Join the drop list'],purpose:['https://godsaccess.com/products/uncover-your-purpose-workbook','Get the workbook'],guard:['https://godsaccess.com/products/guard-your-access-workbook','Get the workbook']};
-const ctaCard=(t,d,k='academy')=>`<a class="cta" href="${tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener"><span><b>${t}</b><small>${d}</small></span><span class="go">${LINKS[k][1]}</span></a>`;
+const LINKS={academy:[ACADEMY_URL,'See the courses'],check:[DROP_URL,'Join the drop list'],drop:[DROP_URL,'Join the drop list'],purpose:['https://godsaccess.com/products/uncover-your-purpose-workbook','Get the workbook'],guard:['https://godsaccess.com/products/guard-your-access-workbook','Get the workbook'],journal:['https://a.co/d/04y6u7RS','Get it on Amazon']};
+const ctaCard=(t,d,k='academy')=>`<a class="cta" href="${k==='journal'?LINKS[k][0]:tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener"><span><b>${t}</b><small>${d}</small></span><span class="go">${LINKS[k][1]}</span></a>`;
 const softLink=(t,k='drop')=>`<a class="soft" href="${tag(LINKS[k][0],WHERE+'_'+k,t)}" target="_blank" rel="noopener">${t}</a>`;
 const DESIGNS=[{id:'check',name:'Jesus Wrote the Check',img:'assets/d_check.png'},{id:'spoiled',name:'God Spoiled Me',img:'assets/d_spoiled.png'},{id:'gotta',name:'Gotta Go Through God',img:'assets/d_gotta.png'}];
 const store={get(k,d){try{const v=localStorage.getItem('ga_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ga_'+k,JSON.stringify(v))}catch(e){}}};
@@ -257,7 +258,7 @@ const own=id=>{if(!G.owned.includes(id)){G.owned.push(id);store.set('owned',G.ow
 let stopFn=null;
 function show(html){if(stopFn){stopFn();stopFn=null}stage.innerHTML=`<div class="in">${html}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
 const say=t=>{const m=$('#msg');if(m)m.textContent=t};
-const backBtn=()=>G.cat==='adventure'&&false?'':G.ret?`<button class="btn" data-act="ret">Continue the story</button>`:G.cat?`<button class="btn ghost" data-act="cat">Back to ${({live:'Play Along',arcade:'Arcade',puzzle:'Puzzles',world:'Her World',adventure:'Adventure'})[G.cat]}</button>`:`<button class="btn ghost" data-act="home">Back to the map</button>`;
+const backBtn=()=>G.cat==='adventure'&&false?'':G.ret?`<button class="btn" data-act="ret">Continue the story</button>`:G.cat?`<button class="btn ghost" data-act="cat">Back to ${({live:'Play Along',arcade:'Arcade',puzzle:'Puzzles',world:'Her World',adventure:'Adventure',worth:'Know Your Worth'})[G.cat]||'games'}</button>`:`<button class="btn ghost" data-act="home">Back to the map</button>`;
 
 /* ===== HOME ===== */
 const GAMES=[
@@ -278,15 +279,20 @@ const GAMES=[
  {id:'purpose',t:'Purpose Reveal',d:'Collect 7 keys, break the seal and discover your purpose type.',img:null,ic:'P'},
  {id:'crossroads',t:'Crossroads Run',d:'Pick the right path at every fork before the Old Pattern catches you.',img:null,ic:'X'}];
 function home(){WHERE='home';G.ret=null;G.cat=null;show(`<button class="coverbtn" data-go="story" aria-label="God's Access World: tap to play"><img src="cover.jpg" alt="God's Access World cover: tap to play"></button>
-  <div class="mission"><div class="mk">Women empowerment games</div><p>Every game here is made to help you <b>know your worth</b>, play by play.</p>
-   <div class="mchips"><span>👑 Boost your self-esteem</span><span>🛡️ Guard your heart &amp; your access</span><span>🚩 Block the red flags</span></div>
-   <button class="mmusic" type="button">🎵 Tap for Nik the Lyricist music</button></div>
  ${G.dailyBonus?`<div class="note" style="font-size:17px">🔥 Day ${store.get('streak',1)} streak! +${G.dailyBonus} bonus keys for coming back.</div>`:''}
  <div class="today" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><button data-go="map"><span>🗺️</span>Map</button><button data-go="crownhub"><span>👑</span>Quests</button><button data-go="spin"><span>🎡</span>Spin</button><button data-go="boutique"><span>🛍️</span>Shop</button><button data-go="rewards"><span>🎁</span>Rewards</button></div>
  ${(()=>{const f=GAMES.find(g=>g.id===FEATURED)||GAMES[0];return `<button class="featbtn" data-go="${f.id}"><span class="fs">⭐</span><span><small>TODAY'S FEATURED GAME · 2× KEYS</small><b>${f.t}</b><small>${f.d}</small></span></button>`})()}
+ <div class="friday"><span>✨</span><div><b>New games every Friday</b><small>${GAMES.length} games and counting. Come back each week for more.</small></div></div>
  <div class="lbl" style="margin-top:14px">Choose a game room · ${GAMES.length} games</div>
  <div class="cats">${CATS.map(c=>`<button class="cat" data-go="cat:${c.id}">${c.g.some(g=>NEW_IDS.includes(g))?'<span class="newb">NEW</span>':''}<span class="ce">${c.e}</span><h3>${c.t}</h3><span class="cn">${c.g.length} games</span><small>${c.d}</small></button>`).join('')}</div>
- <div class="lbl">Your Drop One collection</div><div class="coll">${DESIGNS.map(d=>G.owned.includes(d.id)?`<div><img src="${d.img}" alt="${d.name}"></div>`:`<div>Locked<br>Play to unlock</div>`).join('')}</div><div class="lbl">Go deeper</div>${ctaCard('God\'s Access Academy','Interactive faith workbooks: Guard Your Access, Healed Not Hardened and more','academy')}${ctaCard('Real rhinestone tees are on the way','Drop One is still being made by hand. Join the drop list to be first.','check')}`)}
+ <div class="lbl">Your Drop One collection</div><div class="coll">${DESIGNS.map(d=>G.owned.includes(d.id)?`<div><img src="${d.img}" alt="${d.name}"></div>`:`<div>Locked<br>Play to unlock</div>`).join('')}</div><div class="lbl" style="margin-top:16px">More God's Access worlds</div>
+ <div class="worlds">
+  <a href="https://renew.godsaccess.com" target="_blank" rel="noopener"><span>🌸</span><b>Renew</b><small>Healing and a fresh start</small></a>
+  <a href="https://standards.godsaccess.com" target="_blank" rel="noopener"><span>💎</span><b>Standards</b><small>Red flag or green flag?</small></a>
+  <a href="https://unbothered.godsaccess.com" target="_blank" rel="noopener"><span>🕊️</span><b>Unbothered</b><small>Protect your peace</small></a>
+  <a href="https://purpose.godsaccess.com" target="_blank" rel="noopener"><span>🧭</span><b>Purpose Path</b><small>Find what you were made for</small></a>
+ </div>
+ ${store.get('ic',{}).joined?'':'<button class="icjoin" data-act="icjoin"><span>♛</span><span><b>Join the Inner Court</b><small>Get new-game alerts and 50 bonus keys</small></span></button>'}<div class="lbl">Go deeper</div>${ctaCard('God\'s Access Academy','Interactive faith workbooks: Guard Your Access, Healed Not Hardened and more','academy')}${ctaCard('She Became What She Wrote','The Power Journal To A Soft Life, now on Amazon','journal')}${ctaCard('Real rhinestone tees are on the way','Drop One is still being made by hand. Join the drop list to be first.','check')}`)}
 
 /* ===== STORY ===== */
 const SC=[
@@ -1742,15 +1748,37 @@ function pieces(level=0){const L0=PZ_LV[level],L={...L0,img:L0.imgs[Math.random(
 GAMES.push({id:'pieces',t:'Pieces of Me',d:'A real jigsaw of your life after heartbreak. Put the pieces back together.',e:'🧩'});NEW_IDS.push('pieces');CATS[2].g.unshift('pieces');
 
 /* ===== SOUND: Nik the Lyricist music + effects ===== */
-const TRACKS={'ultimate-glow-up':'The Ultimate Glow Up','self-love':'Self Love','love-me-some-me':'Love Me Some Me','authority':'Authority','respect-her-worth':'Respect Her Worth','gods-standards':'God\'s Standards','revenge':'Revenge','limits-on-god':'Limits on God','mirror':'Mirror'};
-const MUSIC_FOR={home:'ultimate-glow-up',map:'ultimate-glow-up',crownhub:'self-love',cat_live:'love-me-some-me',cat_arcade:'authority',cat_puzzle:'respect-her-worth',cat_world:'self-love',cat_adventure:'authority',door:'revenge',kquest:'authority',dash:'love-me-some-me',truth:'gods-standards',pieces:'respect-her-worth',untangle:'limits-on-god',dress:'mirror',castle:'mirror',stack:'mirror',verse:'gods-standards',proverb:'gods-standards',story:'ultimate-glow-up',purpose:'limits-on-god',reflect:'limits-on-god',micmoment:'mirror',wyr:'love-me-some-me',flagtoss:'revenge',crossroads:'revenge',gate:'revenge',boutique:'self-love',spin:'love-me-some-me',rewards:'self-love'};
-const Snd={muted:store.get('muted',false),on:false,cur:null,a:new Audio(),ctx:null,
- want(){const w=WHERE||'home';if(MUSIC_FOR[w])return MUSIC_FOR[w];const c=CATS.find(c=>c.g.includes(w));return c?MUSIC_FOR['cat_'+c.id]:'ultimate-glow-up'},
- sync(){if(!this.on)return;const t=this.want();if(t===this.cur){if(this.muted&&!this.a.paused)this.a.pause();if(!this.muted&&this.a.paused)this.a.play().catch(()=>{});return}
-  const a=this.a,go=()=>{this.cur=t;a.src=t+'.mp3';a.loop=true;a.volume=0;if(!this.muted)a.play().then(()=>this.fade(.55)).catch(()=>{});toast('🎵 Nik the Lyricist · '+TRACKS[t])};
-  if(this.cur&&!a.paused)this.fade(0,go);else go()},
+/* ===== MUSIC ROTATION =====
+ To add a song: upload the MP3 to the main folder of the repo, then add one line below: ['file-name','Song Title'],
+ Songs stream one at a time (nothing preloads), so 40+ songs won't slow the app down. */
+const SONGS=[
+ ['ultimate-glow-up','The Ultimate Glow Up'],
+ ['self-love','Self Love'],
+ ['love-me-some-me','Love Me Some Me'],
+ ['authority','Authority'],
+ ['respect-her-worth','Respect Her Worth'],
+ ['gods-standards','God\'s Standards'],
+ ['revenge','Revenge'],
+ ['limits-on-god','Stop Putting Limits On God'],
+ ['mirror','Mirror'],
+ ['move-different','Move Different'],
+ ['outta-touch','Outta Touch'],
+ ['rejection','Rejection'],
+ ['my-forever','My Forever'],
+ ['overflow','Overflow'],
+ ['in-trouble','In Trouble'],
+ ['insecurities','Insecurities'],
+ ['love-is-patient','Love Is Patient'],
+ ['mindset-reset','Mindset Reset'],
+];
+const Snd={muted:store.get('muted',false),on:false,cur:null,a:new Audio(),ctx:null,order:[],i:0,errs:0,
+ deck(){const last=store.get('lastsong',null);let o=shuffle(SONGS.map((_,i)=>i));if(o.length>1&&SONGS[o[0]][0]===last)o.push(o.shift());this.order=o;this.i=0},
+ next(){if(!SONGS.length)return;if(!this.order.length||this.i>=this.order.length)this.deck();const s=SONGS[this.order[this.i++]],a=this.a;
+  this.cur=s[0];store.set('lastsong',s[0]);a.preload='none';a.loop=false;a.src=s[0]+'.mp3';a.volume=0;
+  if(!this.muted)a.play().then(()=>{this.errs=0;this.fade(.55)}).catch(()=>{});toast('🎵 Nik the Lyricist · '+s[1])},
+ sync(){if(!this.on)return;if(!this.cur){this.next();return}if(this.muted&&!this.a.paused)this.a.pause();if(!this.muted&&this.a.paused&&!this.a.ended&&!document.hidden)this.a.play().catch(()=>{})},
  fade(to,cb){const a=this.a;clearInterval(this.fi);this.fi=setInterval(()=>{const v=a.volume+(to>a.volume?.05:-.07);if((to>a.volume&&v>=to)||(to<=a.volume&&v<=to)){a.volume=Math.max(0,Math.min(1,to));clearInterval(this.fi);cb&&cb();return}a.volume=Math.max(0,Math.min(1,v))},60)},
- unlock(){if(this.on)return;this.on=true;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}this.sync()},
+ unlock(){if(this.on)return;this.on=true;this.a.addEventListener('ended',()=>this.next());this.a.addEventListener('error',()=>{if(++this.errs<4)setTimeout(()=>this.next(),400)});document.addEventListener('visibilitychange',()=>{if(document.hidden)this.a.pause()});try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}this.sync()},
  tone(f,d,type='sine',v=.12,delay=0){if(this.muted||!this.ctx)return;const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)},
  key(){this.tone(1318,.18,'triangle',.09);this.tone(1760,.25,'triangle',.07,.06)},
  good(){[784,988,1175].forEach((f,i)=>this.tone(f,.25,'triangle',.09,i*.07))},
@@ -1766,7 +1794,6 @@ setInterval(()=>Snd.sync(),500);
 {const sb=document.createElement('button');sb.className='pill';sb.id='snd';sb.style.cursor='pointer';sb.setAttribute('aria-label','Music on or off');const paint=()=>sb.textContent=Snd.muted?'🔇':'🔊';paint();
  sb.onclick=()=>{Snd.unlock();Snd.muted=!Snd.muted;store.set('muted',Snd.muted);paint();if(Snd.muted)Snd.a.pause();else{Snd.a.volume=.55;Snd.a.play().catch(()=>{})}};
  document.querySelector('.hud').insertBefore(sb,document.querySelector('.hud .pill'))}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mmusic');if(!b)return;Snd.unlock();if(Snd.muted){Snd.muted=false;store.set('muted',false);const t=document.getElementById('snd');if(t)t.textContent='🔊'}Snd.a.volume=.55;Snd.a.play().catch(()=>{});b.textContent='🎵 Music on · tap 🔊 at the top to mute'});
 new MutationObserver(ms=>{let ok=false,no=false;for(const m of ms){const t=m.target;if(!t.classList)continue;if(t.classList.contains('no'))no=true;else if(t.classList.contains('ok'))ok=true}if(no)Snd.bad();else if(ok)Snd.good()}).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
 
 /* ===== HER LOOK (carries into the running games) ===== */
@@ -1994,11 +2021,164 @@ NEW_IDS.push('kquest','dash','truth');
 CATS.forEach(c=>{c.g=c.g.filter(g=>g!=='door')});CATS.unshift({id:'adventure',t:'Adventure',e:'✨',d:'Big quests: run, jump and conquer',g:['kquest','dash','door']});CATS.find(c=>c.id==='live').g.unshift('truth');
 Object.assign(GI,{kquest:'<path d="M20 4l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#E9CF8A"/><rect x="18.5" y="20" width="3" height="15" fill="#F3E9DC"/><rect x="13" y="22" width="14" height="3" rx="1.5" fill="#E83D91"/>',dash:'<path d="M22 4 9 22h9l-3 14 15-20h-9z" fill="#E9CF8A" stroke="#fff3c4"/><path d="M4 14h7M2 20h6M4 26h7" stroke="#F7C6DE" stroke-width="2.4" stroke-linecap="round"/>',truth:'<rect x="4" y="10" width="15" height="20" rx="4" fill="#3E8E6B"/><rect x="21" y="10" width="15" height="20" rx="4" fill="#C2304A"/><path d="M8 20l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M25 16l7 8M32 16l-7 8" stroke="#fff" stroke-width="2.4"/>'});
 
-const FEAT_IDS=['kquest','dash','truth','pieces','door','glowrun','dress','verse','catcher','gate','proverb','stack','untangle','castle','crossroads','flagtoss','purpose','runner','keyquest','crown','studio','rush','match','lockdrop','hiddenworth','worthcards','micmoment','wyr','reflect'];
+
+/* ===== BATCH 1: 10 NEW GAMES (Dec 2026) ===== */
+const SCN={"standards": {"t": "Standards Check", "intro": "Real dating moments. Pick the answer that honors your worth.", "bank": [["He only FaceTimes after midnight but never takes you out.", ["Tell him you want real dates, or let him go", "Answer anyway. He'll come around", "Offer to pay for dinner so he'll say yes"], "Real interest shows up in daylight, with a plan.", "Proverbs 4:23"], ["He says, \"I'm not ready for a relationship, but let's keep vibing.\"", ["Believe him and walk away", "Wait and prove you're worth committing to", "Act like a girlfriend so he changes his mind"], "When someone tells you who they are, believe them the first time.", "Ecclesiastes 3:1"], ["He gets mad when you go out with your friends.", ["Name it as control and keep your friends", "Stay home to keep the peace", "Check in with him every hour"], "Love doesn't shrink your world.", "1 Corinthians 13:5"], ["You've been talking 3 months and he still won't say what you are.", ["Ask clearly, and leave if he won't choose", "Keep waiting. It's only been 3 months", "Make him jealous so he decides"], "Confusion is an answer.", "1 Corinthians 14:33"], ["He asks you to send pictures you wouldn't want your mother to see.", ["Say no, no explanation needed", "Send one so he doesn't lose interest", "Send them but ask him to delete them"], "Your body is a temple, not a trade.", "1 Corinthians 6:19"], ["He apologized for lying for the fourth time.", ["Notice the pattern, not the apology", "Forgive and forget again", "Lie back so it's even"], "Repentance is a turning, not a repeating.", "Proverbs 26:11"], ["He wants you to skip church for brunch every Sunday.", ["Invite him to church first, then brunch", "Skip it. God understands", "Skip church but pray in the car"], "Someone who loves you won't compete with your God.", "Matthew 6:33"], ["You realize you're doing all the planning, texting and paying.", ["Pull back and see who shows up", "Plan bigger so he notices", "Talk to your friends about it, not him"], "A relationship takes two people rowing.", "Amos 3:3"], ["He talks badly about every woman he's ever dated.", ["Pay attention. That will be you one day", "Feel special because you're different", "Agree with him about them"], "How he speaks of others is how he'll speak of you.", "Matthew 12:34"], ["He's kind to you but rude to the waiter.", ["Take it seriously. Character shows in how he treats everyone", "Ignore it. He's nice to you", "Tip extra and move on"], "Character is how you treat people who can't do anything for you.", "Proverbs 12:10"], ["You're lonely and an ex texts, \"I miss you.\"", ["Call a friend, not the ex", "Reply just to see what he wants", "Meet up for closure"], "Loneliness is a feeling, not a reason to go back.", "Proverbs 26:11"], ["He says your standards are too high.", ["Keep them. The right one will meet them", "Lower them a little", "Hide them until he's committed"], "Your standards protect your peace.", "Proverbs 31:10"], ["He pressures you to move in after 3 weeks.", ["Slow it down and let time show his character", "Say yes. When you know, you know", "Move in but keep your lease"], "Time reveals what words can hide.", "Proverbs 19:2"], ["He prays with you and keeps his word on small things.", ["Notice it and let him earn more trust", "Get bored because there's no drama", "Test him with fake problems"], "Peace isn't boring. It's safe.", "Philippians 4:7"], ["You catch yourself making excuses for him to your friends.", ["Ask yourself why you need excuses", "Stop telling your friends anything", "Make better excuses"], "If you have to defend his behavior, look at it closer.", "Proverbs 12:15"]]}, "friends": {"t": "Friendship Filter", "intro": "Friendships shape your future. Pick the wise move.", "bank": [["Your friend only calls when she needs something.", ["Love her, but stop being her only resource", "Keep answering every time", "Ghost her without a word"], "Healthy friendships flow both ways.", "Proverbs 18:24"], ["A friend shares a secret someone told her about another friend.", ["Don't pass it on, and tell her you'd rather not hear it", "Listen but don't repeat it", "Share it with one person only"], "Someone who gossips to you will gossip about you.", "Proverbs 16:28"], ["Your friend got the promotion you wanted.", ["Celebrate her for real", "Congratulate her, then vent to others", "Unfollow her for a while"], "Her win doesn't take anything from you.", "Romans 12:15"], ["Your friend keeps pulling you back into the life you left.", ["Love her from a distance", "Go out once more for old times", "Lie about where you are"], "Your circle should help you grow, not pull you back.", "1 Corinthians 15:33"], ["You hurt a friend's feelings by accident.", ["Apologize clearly, without excuses", "Wait until she brings it up", "Say \"you're too sensitive\""], "A real apology heals what pride would make worse.", "Matthew 5:24"], ["A friend tells you the hard truth about your relationship.", ["Thank her and think about it", "Get defensive and stop talking to her", "Tell him what she said"], "Faithful are the wounds of a friend.", "Proverbs 27:6"], ["You haven't talked to your best friend in weeks.", ["Reach out first", "Wait for her to text", "Assume she's mad"], "Friendships need tending like gardens.", "Proverbs 27:17"], ["Your friend wants to borrow money again before paying the last loan.", ["Kindly say no until the first is settled", "Give it. She'll pay eventually", "Give it and remind everyone she owes you"], "Clear boundaries keep friendships healthy.", "Romans 13:8"], ["A new friend always competes with you.", ["Notice it and keep your heart guarded", "Compete harder", "Shrink so she feels better"], "Comparison steals friendship.", "Galatians 6:4"], ["Your friend is going through a hard season.", ["Show up with practical help", "Send a quick prayer emoji", "Wait until she's better"], "Bear ye one another's burdens.", "Galatians 6:2"], ["The group chat starts roasting someone who isn't there.", ["Change the subject or leave the chat", "Add one small joke", "Screenshot it for later"], "Your words should build up, even when no one's watching.", "Ephesians 4:29"], ["A friend celebrates your wins loudly and prays for you.", ["Treasure her and do the same", "Wonder what she wants", "Take her for granted"], "A friend loveth at all times.", "Proverbs 17:17"], ["You feel drained after every hangout with one friend.", ["Take space and look at why", "Push through. That's friendship", "Talk about her to others"], "Peace is a sign of a healthy connection.", "Proverbs 22:24"], ["Your friend is dating someone who is clearly bad for her.", ["Tell her gently once, then love her", "Lecture her every time you talk", "Stay quiet forever"], "Speak the truth in love, then trust God.", "Ephesians 4:15"], ["You want to make new friends in a new season.", ["Join a group, class or church ministry", "Wait for friends to find you", "Stay with the old ones even if it hurts"], "New seasons often bring new people.", "Isaiah 43:19"]]}, "speak": {"t": "Speak Life", "intro": "Your words build your world. Pick the words that bring life.", "bank": [["You look in the mirror and want to criticize yourself.", ["\"I am fearfully and wonderfully made.\"", "\"I need to fix everything.\"", "\"At least I'm not as bad as her.\""], "Speak to yourself the way God speaks of you.", "Psalm 139:14"], ["You made a mistake at work.", ["\"I made a mistake, and I'll learn from it.\"", "\"I'm so stupid.\"", "\"It wasn't my fault.\""], "Own it without tearing yourself down.", "Proverbs 28:13"], ["Your child spills juice everywhere.", ["\"It's okay. Let's clean it up together.\"", "\"Why are you always so clumsy?\"", "\"You ruin everything.\""], "Your words become their inner voice.", "Proverbs 15:1"], ["Someone compliments you.", ["\"Thank you!\"", "\"Oh, this old thing?\"", "\"No, I look terrible.\""], "Receiving a compliment is a form of gratitude.", "Proverbs 16:24"], ["You're about to start something new and feel scared.", ["\"God is with me. I can do this.\"", "\"I'll probably fail.\"", "\"Who do I think I am?\""], "Fear speaks loud, but faith speaks true.", "Joshua 1:9"], ["A friend vents about her husband.", ["Listen, then encourage her", "Agree he's terrible", "Tell her what you'd do to him"], "Be a safe place, not a fire starter.", "Proverbs 26:20"], ["You're angry and want to text everything you feel.", ["Wait, pray, then reply calmly", "Send it all now", "Post about it instead"], "Slow to speak, slow to wrath.", "James 1:19"], ["Someone talks about you behind your back.", ["Pray for them and keep your peace", "Talk about them back", "Post a subtle quote"], "Bless them which curse you.", "Luke 6:28"], ["You're telling your story of a hard season.", ["\"God brought me through it.\"", "\"Nothing good ever happens to me.\"", "\"I'm still a victim of it.\""], "Your testimony can heal someone else.", "Revelation 12:11"], ["You say \"I'm broke\" every day.", ["\"I'm learning to steward what I have.\"", "\"I'll always be broke.\"", "\"Money hates me.\""], "Speak growth over your situation.", "Proverbs 18:21"], ["You're asked to describe yourself in an interview.", ["Name your strengths with confidence", "Downplay everything", "List your flaws first"], "Humility isn't hiding your gifts.", "Matthew 5:16"], ["You're about to gossip about a coworker.", ["Say something kind or nothing at all", "Just share one detail", "Only tell your closest friend"], "Let your speech be alway with grace.", "Colossians 4:6"], ["You wake up dreading the day.", ["\"This is the day the Lord has made.\"", "\"Here we go again.\"", "\"Today is going to be awful.\""], "Set the tone before the day does.", "Psalm 118:24"], ["Your sister shares a big dream.", ["\"You can do that! How can I help?\"", "\"That's not realistic.\"", "\"Must be nice.\""], "Be the voice that believes.", "1 Thessalonians 5:11"], ["You catch yourself saying \"I'm too old for that.\"", ["\"It's not too late for me.\"", "\"I missed my chance.\"", "\"Maybe in my next life.\""], "Sarah laughed, and God still did it.", "Genesis 18:14"]]}, "boss": {"t": "Boss Boundaries", "intro": "Work and business choices that protect your peace and your purpose.", "bank": [["A client keeps texting you at 11pm.", ["Share your business hours and stick to them", "Answer every text right away", "Ignore them forever"], "Clear hours protect your rest and your service.", "Psalm 127:2"], ["A customer asks for a big discount \"because you're friends.\"", ["Offer your real price kindly", "Give it to avoid awkwardness", "Charge more to make up for it"], "Your work has value, even for friends.", "Luke 10:7"], ["You're asked to take on extra work with no extra pay.", ["Ask what comes off your plate, or ask for pay", "Say yes and burn out", "Say yes and complain later"], "A clear yes or no beats a resentful yes.", "Matthew 5:37"], ["You made a mistake with a customer's order.", ["Own it, fix it and follow up", "Blame the shipping company", "Hope they don't notice"], "Integrity builds a business that lasts.", "Proverbs 10:9"], ["A coworker takes credit for your idea.", ["Calmly clarify, with facts", "Take credit for theirs next time", "Stay quiet and stew"], "Speak up with grace and facts.", "Proverbs 31:8"], ["You want to quit your job to go full-time on your business tomorrow.", ["Make a plan and build savings first", "Quit today and figure it out", "Never take the leap"], "Count the cost before you build.", "Luke 14:28"], ["You haven't posted about your business in two weeks because you're afraid.", ["Post one small thing today", "Wait until everything is perfect", "Delete your page"], "Don't despise small beginnings.", "Zechariah 4:10"], ["Another brand copies your idea.", ["Keep creating. They can't copy your anointing", "Copy them back", "Quit because it's pointless"], "What God gave you can't be duplicated.", "Proverbs 18:16"], ["Your boss asks you to bend the truth to a customer.", ["Decline respectfully and suggest an honest option", "Do it this one time", "Do it and feel bad later"], "Integrity is worth more than approval.", "Proverbs 11:3"], ["You're exhausted but have five more things to do.", ["Rest, then do the most important one", "Push through all five tonight", "Do none and scroll"], "Even God rested.", "Genesis 2:2"], ["A potential client says your prices are too high.", ["Thank them and keep your prices", "Cut your price in half", "Argue with them"], "The right clients will value your work.", "Proverbs 22:29"], ["You get a bad review.", ["Respond kindly and learn from it", "Fire back publicly", "Delete your business"], "A soft answer turneth away wrath.", "Proverbs 15:1"], ["You're asked to speak at an event and feel unqualified.", ["Say yes and prepare well", "Say no out of fear", "Say yes and wing it"], "God qualifies the called.", "Exodus 4:12"], ["Your team member is struggling personally.", ["Check in and offer support", "Ignore it. Work is work", "Tell everyone else"], "Lead with compassion.", "Philippians 2:4"], ["You hit a goal in your business.", ["Celebrate and thank God", "Move on to the next one immediately", "Downplay it"], "Gratitude keeps you grounded.", "1 Thessalonians 5:18"]]}, "money": {"t": "Money Moves Queen", "intro": "Everyday money choices. Pick the one that builds your future.", "bank": [["You get paid today.", ["Give, save, then spend", "Spend first, save what's left", "Spend it all, you earned it"], "Pay God and your future self first.", "Proverbs 3:9"], ["You see a bag you love but it would wipe out your savings.", ["Wait 30 days and save for it", "Buy it now on credit", "Buy two"], "Wants can wait. Peace can't.", "Proverbs 21:20"], ["A friend invites you on a trip you can't afford.", ["Say no kindly and plan a cheaper hangout", "Put it all on a credit card", "Go and worry later"], "Saying no to a trip is saying yes to your peace.", "Proverbs 22:7"], ["You don't know where your money went last month.", ["Track every expense this month", "Stop checking your account", "Blame inflation and move on"], "Know the state of thy flocks.", "Proverbs 27:23"], ["You get an unexpected $500.", ["Pay down debt or save it", "Treat yourself to all of it", "Lend it to an ex"], "Small decisions build big futures.", "Luke 16:10"], ["Someone offers a get-rich-quick opportunity.", ["Ask questions and walk away from pressure", "Invest everything today", "Recruit your friends right away"], "Wealth gotten by vanity shall be diminished.", "Proverbs 13:11"], ["You feel embarrassed to talk about money.", ["Learn one money skill this week", "Avoid the topic forever", "Let someone else handle it all"], "Wisdom is better than rubies.", "Proverbs 8:11"], ["Your credit card bill is due.", ["Pay at least the full balance you can, on time", "Pay it next month", "Ignore it"], "Owe no man any thing.", "Romans 13:8"], ["You want to start a business with no money.", ["Start small with what you have", "Wait until you're rich", "Take a huge loan right away"], "What is that in thine hand?", "Exodus 4:2"], ["You feel tempted to shop when you're sad.", ["Call a friend or take a walk first", "Shop to feel better", "Add everything to cart just in case"], "Retail therapy sends a bill.", "Philippians 4:11"], ["Your family asks you for money often.", ["Set a clear giving limit with love", "Give until you're broke", "Cut them off without a word"], "Help from a full cup, not an empty one.", "1 Timothy 5:8"], ["You compare your lifestyle to influencers.", ["Remember you're seeing their highlight reel", "Copy their spending", "Feel like you're failing"], "Be content with such things as ye have.", "Hebrews 13:5"], ["You want to give to someone in need.", ["Give cheerfully what you planned", "Give out of guilt", "Never give"], "God loveth a cheerful giver.", "2 Corinthians 9:7"], ["You have no emergency savings.", ["Start with $10 a week", "Wait until you earn more", "Use credit cards for emergencies"], "Little by little it grows.", "Proverbs 13:11"], ["You're offered a job with more money but less peace.", ["Pray and weigh the real cost", "Take it for the money", "Turn it down without thinking"], "Peace is worth more than a bigger check.", "Proverbs 15:16"]]}};
+const SRT={"keepgo": {"t": "Keep or Let Go", "a": "Keep 💖", "b": "Let Go 🕊️", "intro": "Sort each one fast. What stays in your new season, and what goes?", "items": [["Morning prayer", 0], ["Late-night texts with your ex", 1], ["Drinking water", 0], ["Doom scrolling", 1], ["Friends who pray for you", 0], ["Gossip group chats", 1], ["Saying no without guilt", 0], ["People pleasing", 1], ["Journaling", 0], ["Comparing yourself online", 1], ["Church family", 0], ["Overspending to feel better", 1], ["Rest days", 0], ["Negative self-talk", 1], ["Reading your Bible", 0], ["Holding grudges", 1], ["Celebrating small wins", 0], ["Waiting on a man to choose you", 1], ["Healthy boundaries", 0], ["Situationships", 1], ["Gratitude lists", 0], ["Procrastination", 1], ["Mentors", 0], ["Bitterness", 1], ["Walks outside", 0], ["Checking his location", 1], ["Saving money", 0], ["Old habits that hurt you", 1]]}, "mirrortalk": {"t": "Mirror Talk", "a": "Confidence 👑", "b": "Comparison 🪞", "intro": "Is it confidence talking, or comparison? Sort each thought.", "items": [["I'm proud of how far I've come", 0], ["She's prettier than me", 1], ["I'm growing at my own pace", 0], ["I'll never be as successful as her", 1], ["My worth isn't up for debate", 0], ["Why does everyone have it but me?", 1], ["I'm learning and that's enough", 0], ["I need more likes to feel good", 1], ["God made me on purpose", 0], ["I should look like her", 1], ["Her win doesn't cancel mine", 0], ["I'm behind in life", 1], ["I can do hard things", 0], ["Everyone is doing better than me", 1], ["I love the woman I'm becoming", 0], ["I'm not enough", 1], ["My story is still being written", 0], ["I'll start when I'm as good as her", 1], ["I bring something unique", 0], ["I wish I had her life", 1], ["I celebrate other women", 0], ["I'm too old to start", 1], ["I trust God's timing", 0], ["Her body is goals, mine is a problem", 1]]}};
+const CWAFF=["I am fearfully and wonderfully made", "I am worthy of love that does not hurt", "My peace is not up for negotiation", "I am chosen and I walk like it", "God is building something beautiful in me", "I do not chase what is not mine", "I am healed whole and free", "My standards protect my heart", "I speak life over my future", "I am becoming the woman God called me to be", "My past does not get the final word", "I trust God with my timing", "I am more than enough today", "I guard my access with wisdom", "Joy is my birthright", "I am a daughter of the King", "I release what I cannot control", "I am bold kind and confident", "Favor follows me everywhere I go", "I deserve to rest without guilt", "My voice matters and I will use it", "I celebrate my progress", "God's plans for me are good", "I attract what honors me", "I am rooted and I will not be shaken"];
+const PROM=[["Isaiah 41:10", "I will strengthen you"], ["Philippians 4:19", "God shall supply all your need"], ["Psalm 34:18", "He is near the brokenhearted"], ["Hebrews 13:5", "I will never leave you"], ["Jeremiah 29:11", "Plans of peace and a future"], ["Isaiah 43:19", "I will do a new thing"], ["Romans 8:28", "All things work together for good"], ["Psalm 46:1", "God is your refuge and strength"], ["Matthew 11:28", "I will give you rest"], ["2 Corinthians 5:17", "You are a new creature"], ["Lamentations 3:23", "His mercies are new every morning"], ["Psalm 30:5", "Joy comes in the morning"], ["Exodus 14:14", "The Lord will fight for you"], ["James 1:5", "He gives wisdom to all who ask"], ["Psalm 139:14", "You are wonderfully made"], ["Proverbs 3:6", "He will direct your paths"]];
+const GLOWQ=[["rest", "How rested do you feel this week?", "Rest", "Plan one guilt-free rest block this week and protect it like an appointment."], ["words", "How kind have your words to yourself been?", "Self-talk", "Write 3 affirmations and say them out loud each morning."], ["bounds", "How well are you holding your boundaries?", "Boundaries", "Pick one boundary and practice saying it calmly this week."], ["faith", "How connected do you feel to God right now?", "Faith", "Give God the first 10 minutes of your day for 7 days."], ["joy", "How much joy have you felt lately?", "Joy", "Schedule one thing just for fun, with no productivity attached."], ["body", "How well are you caring for your body?", "Body", "Drink more water, take a walk, and go to bed 30 minutes earlier."], ["money", "How peaceful do you feel about money?", "Money", "Track every expense for one week, without judgment."], ["circle", "How supported do you feel by your circle?", "Circle", "Reach out to one person who pours into you."]];
+const SCN_END={
+ standards:['Your standards are showing','“Keep thy heart with all diligence; for out of it are the issues of life.”','Proverbs 4:23'],
+ friends:['A wise friend, a wise woman','“He that walketh with wise men shall be wise.”','Proverbs 13:20'],
+ speak:['You speak life','“Death and life are in the power of the tongue.”','Proverbs 18:21'],
+ boss:['Boss with boundaries','“Whatsoever ye do, do it heartily, as to the Lord, and not unto men.”','Colossians 3:23'],
+ money:['Money Moves Queen','“The hand of the diligent maketh rich.”','Proverbs 10:4']};
+function scen(id){const S=SCN[id],set=fresh('sc_'+id,S.bank,8);let q=0,right=0;
+ const ask=()=>{if(q>=set.length)return done();const s=set[q],opts=shuffle(s[1].map((t,i)=>[t,i]));
+  show(`<h2>${S.t}</h2><div class="qn">Moment ${q+1} of ${set.length} · ${right} wise choices</div><p class="sub">${q===0?S.intro:'What would a woman who knows her worth do?'}</p>
+   <div class="fvq" style="font-size:24px">${s[0]}</div>
+   <div class="fvo">${opts.map((o,i)=>`<button data-o="${i}"><b>${'ABC'[i]}</b><span>${o[0]}</span></button>`).join('')}</div><div id="scr"></div>${backBtn()}`);
+  stage.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.o][1]===0;
+   stage.querySelectorAll('[data-o]').forEach(z=>{z.disabled=true;if(opts[+z.dataset.o][1]===0)z.classList.add('ok');else if(z===b)z.classList.add('no')});
+   if(ok){right++;addKeys(2)}
+   $('#scr').innerHTML=`<div class="verse">${ok?'👑 ':''}${s[2]}<small>${s[3]}${ok?' · +2 keys':''}</small></div><button class="btn" id="scn">${q<set.length-1?'Next moment':'See my results'}</button>`;
+   $('#scn').onclick=()=>{q++;ask()};setTimeout(()=>{const n=$('#scn');if(n)n.scrollIntoView({behavior:'smooth',block:'nearest'})},200)})};
+ const done=()=>{const E=SCN_END[id];show(endScreen({g:id,title:right>=7?E[0]:right>=5?'You\'re growing, Queen':'Every choice is a lesson',line:`${right} of ${set.length} wise choices`,verse:E[1],ref:E[2],best:bestOf('sc_best_'+id,right)+' of 8',
+  share:[S.t,'I made '+right+' of 8 wise choices.','What would you choose?']}))};
+ ask()}
+function sortg(id){const S=SRT[id],set=fresh('st_'+id,S.items,12);let q=0,score=0,streak=0,tm=null;
+ const ask=()=>{if(q>=set.length)return done();const it=set[q];
+  show(`<h2>${S.t}</h2><div class="qn">${q+1} of ${set.length} · Score ${score}${streak>=3?' · 🔥'+streak:''}</div><p class="sub">${q===0?S.intro:'Quick! Sort it before time runs out.'}</p>
+   <div class="fvq" style="font-size:30px;min-height:96px;display:grid;place-items:center">${it[0]}</div>
+   <div class="gmeter"><b id="stb" style="width:100%;transition:width 5s linear"></b></div>
+   <div class="lanebtns"><button class="btn" data-s="0" style="min-height:60px;font-size:17px">${S.a}</button><button class="btn" data-s="1" style="min-height:60px;font-size:17px;background:#4A1D36;border:1.5px solid #E9CF8A">${S.b}</button></div><div id="str"></div>${backBtn()}`);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('#stb');if(b)b.style.width='0%'}));
+  clearTimeout(tm);tm=setTimeout(()=>pick(-1),5000);stopFn=()=>clearTimeout(tm);
+  stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>pick(+b.dataset.s))};
+ const pick=a=>{clearTimeout(tm);if(!$('#str')||$('#str').innerHTML)return;const it=set[q],ok=a===it[1];
+  if(ok){score++;streak++;addKeys(streak>=3?2:1);Snd.good()}else{streak=0;Snd.bad()}
+  stage.querySelectorAll('[data-s]').forEach(z=>{z.disabled=true;if(+z.dataset.s===it[1])z.classList.add('ok')});
+  $('#str').innerHTML=`<div class="note">${a<0?'⏳ Time! ':ok?'✨ Yes! ':'Hmm. '}<b>${it[0]}</b> goes in <b>${it[1]?S.b:S.a}</b>.</div>`;
+  setTimeout(()=>{q++;ask()},ok?700:1300)};
+ const done=()=>{show(endScreen({g:id,title:score>=11?'Crystal clear':score>=8?'You know what belongs':'Keep sorting it out',line:`${score} of ${set.length} sorted right`,
+  verse:id==='keepgo'?'“Forget ye not the former things… Behold, I will do a new thing.”':'“But let every man prove his own work… and not in another.”',ref:id==='keepgo'?'Isaiah 43:18-19':'Galatians 6:4',best:bestOf('st_best_'+id,score)+' of 12',
+  share:[S.t,'I sorted '+score+' of 12 right.','Can you beat me?']}))};
+ ask()}
+function crownwords(){const set=fresh("cwaff",CWAFF,5);let r=0,got=0;
+ const round=()=>{if(r>=set.length)return done();const words=set[r].split(' '),pool=shuffle(words.map((w,i)=>[w,i]));let pos=0,miss=0;
+  show(`<h2>Crown Words</h2><div class="qn">Affirmation ${r+1} of ${set.length}</div><p class="sub">Tap the words in order to build the affirmation. Then say it out loud.</p>
+   <div id="cwb" class="fvq" style="font-size:24px;min-height:80px">&nbsp;</div>
+   <div id="cwt" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${pool.map((p,i)=>`<button class="pill" data-w="${i}" style="cursor:pointer;font:600 15px Poppins,sans-serif;padding:9px 14px">${p[0]}</button>`).join('')}</div><div id="cwr"></div>${backBtn()}`);
+  stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const p=pool[+b.dataset.w];
+   if(p[0]===words[pos]){pos++;b.style.visibility='hidden';$('#cwb').textContent=words.slice(0,pos).join(' ');Snd.tap();
+    if(pos===words.length){const k=miss===0?3:1;got+=miss===0?1:0;addKeys(k);Snd.good();$('#cwb').innerHTML=`“${set[r]}.” 👑`;
+     $('#cwr').innerHTML=`<div class="note">${miss===0?'Perfect! ':''}Now say it out loud like you mean it. +${k} keys</div><button class="btn" id="cwn">${r<set.length-1?'Next affirmation':'See my crown'}</button>`;
+     $('#cwn').onclick=()=>{r++;round()}}}else{miss++;Snd.bad();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:220})}})};
+ const done=()=>show(endScreen({g:'crownwords',title:'Crowned in truth',line:`${got} of ${set.length} built perfectly`,verse:'“Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD.”',ref:'Psalm 19:14',
+  share:['Crown Words','I built '+set.length+' affirmations today.','Speak life over yourself.']}));
+ round()}
+function glowcheck(){const ans={};let q=0;
+ const ask=()=>{if(q>=GLOWQ.length)return done();const g=GLOWQ[q];
+  show(`<h2>Glow Check</h2><div class="qn">${q+1} of ${GLOWQ.length} · ${g[2]}</div><p class="sub">${q===0?'A quick, honest check-in with yourself. No wrong answers.':'Be honest, Queen.'}</p>
+   <div class="fvq" style="font-size:25px">${g[1]}</div>
+   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${['😞','😕','😐','🙂','🤩'].map((e,i)=>`<button class="btn" data-g="${i+1}" style="margin:0;min-height:64px;font-size:26px;background:rgba(255,255,255,.06);border:1.5px solid #E9CF8A">${e}</button>`).join('')}</div>
+   <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-top:6px"><span>Not at all</span><span>Glowing</span></div>${backBtn()}`);
+  stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ans[g[0]]=+b.dataset.g;q++;ask()})};
+ const done=()=>{const tot=Object.values(ans).reduce((a,b)=>a+b,0),pct=Math.round(tot/(GLOWQ.length*5)*100);
+  const low=GLOWQ.slice().sort((a,b)=>ans[a[0]]-ans[b[0]]).slice(0,2),hi=GLOWQ.slice().sort((a,b)=>ans[b[0]]-ans[a[0]])[0];
+  const today=dayKey(),first=store.get('glow_day',-1)!==today;if(first){store.set('glow_day',today);addKeys(10)}
+  const prev=store.get('glow_last',null);store.set('glow_last',pct);
+  show(endScreen({g:'glowcheck',title:pct>=80?'You\'re glowing':pct>=55?'Steady glow':'Time to pour back into you',line:`Glow score: ${pct}%${prev!=null?` · last time ${prev}%`:''}`,
+   verse:`<b>Your strongest area:</b> ${hi[2]}<br><br><b>This week, focus on:</b><br>✨ ${low[0][2]}: ${low[0][3]}<br>✨ ${low[1][2]}: ${low[1][3]}`,ref:'“Beloved, I wish above all things that thou mayest prosper and be in health.” 3 John 1:2',keys:first?10:0,
+   share:['Glow Check','My glow score today is '+pct+'%.','Check in with yourself.']}))};
+ ask()}
+function promise(){const set=fresh('prom',PROM,6);const cards=shuffle(set.flatMap((p,i)=>[[i,p[0],1],[i,p[1],0]]));let open=[],done=new Set(),moves=0,lock=false;
+ show(`<h2>Promise Match</h2><div class="qn" id="pmq">Moves 0 · 0 of 6 matched</div><p class="sub">Match each Bible verse to God's promise in it.</p>
+  <div id="pmg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cards.map((c,i)=>`<button data-c="${i}" style="aspect-ratio:1/1.05;border-radius:14px;border:1.5px solid #E9CF8A;background:linear-gradient(135deg,#4A1D36,#321827);color:#FBF3E6;font:600 13px/1.25 Poppins,sans-serif;padding:6px;cursor:pointer"><span style="font-size:26px;color:#E9CF8A">♛</span></button>`).join('')}</div><div id="end"></div>${backBtn()}`);
+ const face=(b,c)=>{b.innerHTML=c[2]?`<span style="color:#E9CF8A;font-family:Cormorant Garamond,serif;font-size:17px;font-weight:700">${c[1]}</span>`:`<span style="font-style:italic">${c[1]}</span>`;b.style.background=c[2]?'#321827':'#E83D91'};
+ const back=b=>{b.innerHTML='<span style="font-size:26px;color:#E9CF8A">♛</span>';b.style.background='linear-gradient(135deg,#4A1D36,#321827)'};
+ stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;if(lock||open.includes(i)||done.has(cards[i][0]))return;face(b,cards[i]);open.push(i);Snd.tap();
+  if(open.length===2){moves++;const [x,y]=open,bx=stage.querySelector(`[data-c="${x}"]`),by=stage.querySelector(`[data-c="${y}"]`);
+   if(cards[x][0]===cards[y][0]&&cards[x][2]!==cards[y][2]){done.add(cards[x][0]);open=[];Snd.good();addKeys(1);[bx,by].forEach(z=>z.style.boxShadow='0 0 0 3px #E9CF8A')}
+   else{lock=true;setTimeout(()=>{back(bx);back(by);open=[];lock=false},900)}
+   $('#pmq').textContent=`Moves ${moves} · ${done.size} of 6 matched`;
+   if(done.size===6){const k=moves<=10?8:moves<=14?5:3;addKeys(k);setTimeout(()=>show(endScreen({g:'promise',title:moves<=10?'You know His promises':'Every promise found',line:`All 6 matched in ${moves} moves`,
+    verse:'“For all the promises of God in him are yea, and in him Amen.”',ref:'2 Corinthians 1:20',keys:k,best:(()=>{const b=store.get('pm_best',0);if(!b||moves<b)store.set('pm_best',moves);return (b&&b<moves?b:moves)+' moves'})(),
+    share:['Promise Match','I matched 6 of God\'s promises in '+moves+' moves.','How well do you know His promises?']})),700)}}})}
+
+GAMES.push(
+ {id:'standards',t:'Standards Check',d:'Real dating moments. Choose what honors your worth.',e:'💎'},
+ {id:'friends',t:'Friendship Filter',d:'Friendships shape your future. Pick the wise move.',e:'👭🏾'},
+ {id:'money',t:'Money Moves Queen',d:'Everyday money choices that build your future.',e:'💰'},
+ {id:'boss',t:'Boss Boundaries',d:'Work and business choices that protect your peace.',e:'💼'},
+ {id:'speak',t:'Speak Life',d:'Pick the words that build your world.',e:'🗣️'},
+ {id:'glowcheck',t:'Glow Check',d:'An honest check-in with yourself, with a reading at the end.',e:'🌸'},
+ {id:'keepgo',t:'Keep or Let Go',d:'Sort it fast: what stays in your new season?',e:'🕊️'},
+ {id:'mirrortalk',t:'Mirror Talk',d:'Confidence or comparison? Sort each thought.',e:'🪞'},
+ {id:'crownwords',t:'Crown Words',d:'Build each affirmation word by word, then say it out loud.',e:'👑'},
+ {id:'promise',t:'Promise Match',d:'Match each verse to God\'s promise in it.',e:'📜'});
+NEW_IDS.length=0;NEW_IDS.push('standards','friends','money','boss','speak','glowcheck','keepgo','mirrortalk','crownwords','promise');
+CATS.splice(1,0,{id:'worth',t:'Know Your Worth',e:'💎',d:'Standards, choices and self-respect',g:['standards','friends','money','boss','speak','glowcheck']});
+CATS.find(c=>c.id==='arcade').g.unshift('keepgo','mirrortalk');CATS.find(c=>c.id==='puzzle').g.unshift('crownwords','promise');
+Object.assign(GI,{
+standards:'<path d="M8 15l5-7h14l5 7-12 18z" fill="#F7C6DE" stroke="#E9CF8A" stroke-width="1.5"/><path d="M8 15h24M13 8l7 25M27 8l-7 25M16 15l4-7 4 7" stroke="#E83D91" stroke-width="1.2" fill="none"/>',
+friends:'<circle cx="14" cy="13" r="5" fill="#F7C6DE"/><circle cx="26" cy="13" r="5" fill="#E83D91"/><path d="M5 33a9 9 0 0 1 18 0z" fill="#F7C6DE"/><path d="M17 33a9 9 0 0 1 18 0z" fill="#E83D91"/><path d="M20 6l1 2 2 .3-1.5 1.4.4 2.1L20 10.8l-1.9 1 .4-2.1L17 8.3l2-.3z" fill="#E9CF8A"/>',
+money:'<circle cx="20" cy="20" r="14" fill="#E9CF8A" stroke="#fff3c4" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="none" stroke="#C8A24E" stroke-width="1.5"/><path d="M13 23l-1-8 4 3 4-6 4 6 4-3-1 8z" fill="#E83D91"/>',
+boss:'<rect x="6" y="13" width="28" height="19" rx="3" fill="#E83D91"/><path d="M15 13v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#E9CF8A" stroke-width="2.4" fill="none"/><path d="M6 21h28" stroke="#4A1D36" stroke-width="2"/><rect x="17" y="18" width="6" height="6" rx="1.5" fill="#E9CF8A"/>',
+speak:'<path d="M6 9h28v17H18l-7 6v-6H6z" fill="#F3E9DC"/><path d="M20 23c-6-4-7-6-7-8a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 2-1 4-7 8z" fill="#E83D91"/>',
+glowcheck:'<circle cx="20" cy="20" r="6" fill="#E9CF8A"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4" stroke="#F7C6DE" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2.5" fill="#E83D91"/>',
+keepgo:'<path d="M20 34S6 25 6 15a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 19-14 19z" fill="#E83D91"/><path d="M26 6c4 0 8 3 9 7-3-1-5 0-6 2-1-4-3-6-6-6z" fill="#F3E9DC"/>',
+mirrortalk:'<ellipse cx="20" cy="17" rx="11" ry="13" fill="#4A1D36" stroke="#E9CF8A" stroke-width="2.4"/><path d="M14 12c2-3 5-4 8-3" stroke="#F7C6DE" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M20 30v5M14 36h12" stroke="#E9CF8A" stroke-width="2.4"/><path d="M15 20l3-5 2 3 2-3 3 5z" fill="#E9CF8A"/>',
+crownwords:'<path d="M9 18 7 7l6 4 7-6 7 6 6-4-2 11z" fill="#E9CF8A"/><rect x="5" y="22" width="13" height="6" rx="3" fill="#F7C6DE"/><rect x="21" y="22" width="14" height="6" rx="3" fill="#E83D91"/><rect x="10" y="30" width="20" height="6" rx="3" fill="#F3E9DC"/>',
+promise:'<rect x="5" y="9" width="14" height="22" rx="3" fill="#321827" stroke="#E9CF8A" stroke-width="1.8"/><rect x="21" y="9" width="14" height="22" rx="3" fill="#E83D91" stroke="#E9CF8A" stroke-width="1.8"/><path d="M9 16h6M9 20h6M9 24h4" stroke="#E9CF8A" stroke-width="1.4"/><path d="M28 24c-3-2-4-3-4-4.5a2 2 0 0 1 4-.5 2 2 0 0 1 4 .5c0 1.5-1 2.5-4 4.5z" fill="#fff"/>'});
+
+/* ===== OFFER AT THE END OF EVERY GAME ===== */
+const OFFER={
+ guard:['Guard Your Access workbook','Spot the patterns early and protect your peace','guard'],
+ heal:['Healed, Not Hardened','A faith workbook for the heart that\'s ready to heal','academy'],
+ academy:['God\'s Access Academy','Faith workbooks for this season of your life','academy'],
+ purpose:['Uncover Your Purpose','The interactive workbook: 8 steps to who you were called to be','purpose'],
+ journal:['She Became What She Wrote','The Power Journal To A Soft Life. Write it down and become it.','journal'],
+ drop:['Wear what you believe','Rhinestone God\'s Access tees are coming. Join the drop list.','drop']};
+const OFFER_FOR={crownwords:'journal',speak:'journal',mirrortalk:'journal',glowcheck:'journal',micmoment:'journal',reflect:'journal',crown:'journal',stack:'journal',standards:'guard',friends:'guard',boss:'guard',flagtoss:'guard',crossroads:'guard',gate:'guard',glowrun:'guard',lockdrop:'guard',
+ untangle:'heal',pieces:'heal',door:'heal',keepgo:'heal',
+ purpose:'purpose',story:'purpose',wyr:'purpose',castle:'purpose',money:'purpose',
+ catcher:'drop',runner:'drop',rush:'drop',match:'drop',keyquest:'drop',dash:'drop',studio:'drop',dress:'drop',kquest:'drop'};
+const offerCard=id=>{const o=OFFER[OFFER_FOR[id]||'academy'];return ctaCard(o[0],o[1],o[2])};
+let _offerT=null;
+new MutationObserver(()=>{clearTimeout(_offerT);_offerT=setTimeout(()=>{
+ const end=stage.querySelector('[data-act="replay"],#xragain,#kqq .verse,#gdq .verse');if(!end)return;
+ if(!stage.querySelector('.cta')){const d=document.createElement('div');d.className='offerwrap';d.innerHTML=offerCard(WHERE);const ref=end.closest('#kqq,#gdq')||end;
+  if(ref===end&&end.tagName==='BUTTON')end.parentNode.insertBefore(d,end);else ref.appendChild(d)}
+ icMaybe('end')},250)}).observe(stage,{childList:true,subtree:true});
+
+/* ===== INNER COURT EMAIL POP-UP ===== */
+function icMaybe(why){const s=store.get('ic',{});if(s.joined||document.querySelector('.icmodal'))return;
+ if(s.later&&(s.later>=2||Date.now()-s.t<3*864e5))return;if(why==='end'&&s.seenEnd)return;
+ if(why==='end'){s.seenEnd=1;store.set('ic',s)}setTimeout(()=>icOpen(),why==='end'?1600:0)}
+function icOpen(force){const s=store.get('ic',{});if(s.joined&&!force)return;if(document.querySelector('.icmodal'))return;
+ const m=document.createElement('div');m.className='modal icmodal';
+ m.innerHTML=`<div class="icbox"><div class="ic-crown">♛</div><div class="script" style="margin:0">Welcome to the</div><h2 style="margin:2px 0 6px">Inner Court</h2>
+  <p class="sub" style="margin:0 0 12px">Be first to know when new games drop every Friday, plus tee drops, new workbooks and a little encouragement in your inbox.</p>
+  <form id="icf" action="https://godsaccess.com/contact#contact_form" method="post" target="_blank" accept-charset="UTF-8">
+   <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[tags]" value="newsletter, inner-court, game">
+   <input type="email" name="contact[email]" required placeholder="Your email" autocomplete="email" aria-label="Your email" class="icin">
+   <button class="btn" type="submit">Join & get 50 keys</button></form>
+  <button class="iclater" type="button">Maybe later</button></div>`;
+ document.body.appendChild(m);
+ m.querySelector('.iclater').onclick=()=>{const s=store.get('ic',{});s.later=(s.later||0)+1;s.t=Date.now();store.set('ic',s);m.remove()};
+ m.querySelector('#icf').onsubmit=e=>{const em=m.querySelector('.icin').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e.preventDefault();return}
+  const s=store.get('ic',{});const first=!s.joined;s.joined=1;store.set('ic',s);if(first)addKeys(50);
+  setTimeout(()=>{m.querySelector('.icbox').innerHTML=`<div class="ic-crown">♛</div><h2>You're in, Queen</h2><p class="sub">${first?'+50 keys added. ':''}Check your inbox for God's Access news. A new tab opened to confirm your sign-up.</p><button class="btn" type="button" id="icok">Back to the games</button>`;m.querySelector('#icok').onclick=()=>m.remove()},50)}}
+{const icT=()=>{const calm=WHERE==='home'||String(WHERE).startsWith('cat_')||stage.querySelector('[data-act="replay"]');if(calm)icMaybe('time');else setTimeout(icT,15000)};setTimeout(icT,120000)}
+
+const FEAT_IDS=['standards','keepgo','promise','money','mirrortalk','speak','crownwords','friends','glowcheck','boss','kquest','dash','truth','pieces','door','glowrun','dress','verse','catcher','gate','proverb','stack','untangle','castle','crossroads','flagtoss','purpose','runner','keyquest','crown','studio','rush','match','lockdrop','hiddenworth','worthcards','micmoment','wyr','reflect'];
 const FEATURED=FEAT_IDS[dayKey()%FEAT_IDS.length];
 const _addKeys2=addKeys;addKeys=n=>_addKeys2(n>0&&WHERE===FEATURED?n*2:n);
 /* ===== ROUTER ===== */
 const PLAY={kquest,dash,truth,crownhub,map:kmap,pieces,door,verse,proverb,catcher,stack,glowrun,gate,dress,castle:buildCastle,untangle,story:()=>{G.step=0;G.meters={worth:50,peace:50,vision:50};story()},studio,rush,runner,match,wyr,lockdrop,keyquest,hiddenworth,crown,worthcards,micmoment,reflect,flagtoss,purpose,crossroads,boutique,spin,rewards};
+Object.assign(PLAY,{standards:()=>scen('standards'),friends:()=>scen('friends'),speak:()=>scen('speak'),boss:()=>scen('boss'),money:()=>scen('money'),keepgo:()=>sortg('keepgo'),mirrortalk:()=>sortg('mirrortalk'),crownwords,glowcheck,promise});
 $('#home').onclick=home;
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ch],[data-play],[data-act]');if(!b)return;
  if(b.dataset.go){if(b.dataset.go.startsWith('cat:')){cat(b.dataset.go.slice(4));return}WHERE=b.dataset.go;Prog.played(b.dataset.go);PLAY[b.dataset.go]();return}
@@ -2008,70 +2188,12 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ch]
  if(a==='next'){G.step++;story()}
  else if(a==='ret'){const r=G.ret;G.ret=null;r()}
  else if(a==='home')home();
+ else if(a==='icjoin')icOpen(true);
  else if(a==='cat'){G.cat?cat(G.cat):home()}
  else if(a==='replay'){WHERE=b.dataset.g;const r=G.ret;PLAY[b.dataset.g]();G.ret=r}});
 home();
 try{if('serviceWorker' in navigator&&window.top===window.self&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
-</script>
-
-<!-- Email gate: asks for an email once before game links open; adds them to Shopify as a subscriber tagged "game" -->
-<style>
-#gaGate{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(23,20,23,.72);padding:18px}
-#gaGate.on{display:flex}
-#gaGate .box{background:#321827;border:2px solid #C8A24E;border-radius:22px;max-width:360px;width:100%;padding:24px 20px 18px;text-align:center;color:#F3E9DC;font-family:inherit;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#gaGate h3{margin:4px 0 6px;font-size:22px;color:#F3E9DC}
-#gaGate p{margin:0 0 14px;font-size:14px;line-height:1.45;color:#F3E9DC;opacity:.92}
-#gaGate input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1.5px solid #C8A24E;background:#F3E9DC;color:#171416;font-size:16px;margin-bottom:10px}
-#gaGate button.go{width:100%;padding:13px;border:0;border-radius:12px;background:#E83D91;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-#gaGate .later{display:inline-block;margin-top:12px;font-size:13px;color:#C8A24E;background:none;border:0;cursor:pointer;text-decoration:underline}
-#gaGate .err{color:#ffb3d4;font-size:13px;min-height:16px;margin:-4px 0 6px}
-#gaGate .fine{font-size:11px;opacity:.7;margin-top:10px}
-</style>
-<div id="gaGate" role="dialog" aria-modal="true" aria-labelledby="gaGateT"><div class="box">
- <div style="font-size:30px">💎</div>
- <h3 id="gaGateT">Unlock your free gift</h3>
- <p>Get the free <b>Faith Before Everything</b> 30-day devotional + <b>10% off</b>, and first dibs on Drop One.</p>
- <form id="gaGateF" novalidate>
-  <input id="gaGateE" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
-  <div class="err" id="gaGateErr"></div>
-  <button class="go" type="submit">Send my gift &amp; continue</button>
- </form>
- <button class="later" type="button" id="gaGateL">Maybe later</button>
- <div class="fine">You'll get emails from God's Access. Unsubscribe anytime.</div>
-</div></div>
-<iframe name="gaGateSink" style="display:none" title="signup"></iframe>
-<form id="gaGateShop" method="post" action="https://godsaccess.com/contact#contact_form" target="gaGateSink" accept-charset="UTF-8" style="display:none">
- <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
- <input type="hidden" name="contact[tags]" value="newsletter,game">
- <input type="hidden" name="contact[email]" id="gaGateShopE">
-</form>
-<script>
-(function(){
- const K='ga_gate';let pending=null;
- const st=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
- const set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
- let session=false; // "maybe later" only lasts until they reload
- const gate=document.getElementById('gaGate'),E=document.getElementById('gaGateE'),err=document.getElementById('gaGateErr');
- const go=()=>{const u=pending;pending=null;gate.classList.remove('on');if(u)window.open(u,'_blank','noopener')};
- document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
-  let u;try{u=new URL(a.href,location.href)}catch(_){return}
-  if(!/(^|\.)godsaccess\.com$/.test(u.hostname)||u.hostname.startsWith('play.'))return;
-  if(u.pathname.startsWith('/pages/the-drop'))return; // drop page already has its own signup
-  if(st()==='joined'||session)return;
-  e.preventDefault();pending=u.href;err.textContent='';gate.classList.add('on');setTimeout(()=>E.focus(),50);
- },true);
- document.getElementById('gaGateF').addEventListener('submit',e=>{
-  e.preventDefault();const v=E.value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Please enter a valid email.';return}
-  document.getElementById('gaGateShopE').value=v;
-  try{document.getElementById('gaGateShop').submit()}catch(_){}
-  set('joined');go();
- });
- document.getElementById('gaGateL').addEventListener('click',()=>{session=true;go()});
- gate.addEventListener('click',e=>{if(e.target===gate){pending=null;gate.classList.remove('on')}});
-})();
 </script>
 </body>
 </html>
