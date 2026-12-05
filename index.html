@@ -8,6 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcade">
+<meta name="description" content="Free faith-based self-care games for women. Play, unlock, and grow.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="God's Access">
+<meta property="og:title" content="God's Access Arcade · Play Free">
+<meta property="og:description" content="Free faith-based self-care games for women. Play, unlock, and grow.">
+<meta property="og:url" content="https://play.godsaccess.com/">
+<meta property="og:image" content="https://play.godsaccess.com/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://play.godsaccess.com/thumb.jpg">
 <link rel="manifest" href="manifest.json">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="icon" href="icons/icon-192.png">
@@ -232,9 +241,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 </head>
 <body>
 <div class="wrap">
-  <div class="hud"><button class="brand" id="home">God's Access Arcade</button><div class="pill" aria-label="Access keys"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="none" stroke="#E9CF8A" stroke-width="2.4"/><path d="M11 12h11M18 12v4M21 12v3" stroke="#E9CF8A" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keys">0</span></div></div>
+  <div class="hud"><button class="brand" id="home">God's Access Arcade</button><div class="pill" aria-label="Access keys"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="none" stroke="#E9CF8A" stroke-width="2.4"/><path d="M11 12h11M18 12v4M21 12v3" stroke="#E9CF8A" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keys" aria-label="Keys collected" title="Keys collected">0</span></div></div>
   <main class="stage" id="stage"></main>
-  <p class="fine">Playable preview · the God's Access world is a vision in progress ✨ · designs shown are God's Access originals</p>
+  <p class="fine">Free faith-based self-care games for women. Play, unlock, and grow.</p>
 </div>
 <script>
 {
@@ -395,7 +404,7 @@ function runner(){const rb=store.get('runBoard',[]);show(`<h2>Guard Your Access 
   $('#end').innerHTML=`<div class="verse">${score>best?'🏆 New personal best!':alive?'You made it!':'Too much drama got through.'} Score: ${score}<small>${keys} keys · ${peace} green flags · +${k} keys</small></div>
   <div class="lbl">Your top scores</div><div style="margin-top:6px">${top.map((r,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid rgba(200,162,78,.3);${r.s===score?'color:#ff5fae;font-weight:600':''}"><span>${['👑','2','3','4','5'][i]} ${r.d}</span><span>${r.s}</span></div>`).join('')}</div>
   ${shareBtn('Guard Your Access Run','I scored '+score+' guarding my peace.','Can you beat me? Red flags stay out.')}<p class="fine">Scores save on this phone. Share your card and tag @godsaccess for the weekly shoutout.</p>
-  <button class="btn" data-act="replay" data-g="runner">Run again</button>${backBtn()}`};
+  ${ctaCard('Guard Your Access','Keep red flags out of real life too','guard')}<button class="btn" data-act="replay" data-g="runner">Run again</button>${backBtn()}`};
  raf=requestAnimationFrame(loop);stopFn=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',key)}}
 
 /* ===== ACCESS MATCH ===== */
@@ -425,7 +434,7 @@ function match(){const N=6,T=TILES.length,GOAL=1500;let b=[],sel=null,score=0,mo
   for(let c=0;c<N;c++){let col=[];for(let r=N-1;r>=0;r--)if(b[r*N+c]>=0)col.push(b[r*N+c]);for(let r=N-1,k=0;r>=0;r--,k++)b[r*N+c]=k<col.length?col[k]:rnd()}
   paint(m);setTimeout(()=>resolve(combo+1),280)};
  const check=()=>{if(score>=GOAL||moves<=0){const win=score>=GOAL;const k=Math.round(score/150);addKeys(k);let msg='';if(win){const d=DESIGNS.find(d=>!G.owned.includes(d.id))||DESIGNS[0];own(d.id);msg=`<br>Unlocked: ${d.name}`}
-  $('#end').innerHTML=`<div class="verse">${win?'Vision unlocked!':'So close, Queen.'} ${score} points · +${k} keys${msg}<small>Write the vision, make it plain</small></div><button class="btn" data-act="replay" data-g="match">Play again</button>${backBtn()}`;busy=true}};
+  $('#end').innerHTML=`<div class="verse">${win?'Vision unlocked!':'So close, Queen.'} ${score} points · +${k} keys${msg}<small>Write the vision, make it plain</small></div>${ctaCard('Name your vision','Uncover Your Purpose helps you write it plain','purpose')}<button class="btn" data-act="replay" data-g="match">Play again</button>${backBtn()}`;busy=true}};
  $('#grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||busy)return;const i=+t.dataset.i;
   if(sel===null){sel=i;paint();return}
   const a=sel;sel=null;const adj=(Math.abs(a-i)===1&&Math.floor(a/N)===Math.floor(i/N))||Math.abs(a-i)===N;
@@ -1106,10 +1115,12 @@ function crossroads(level=0,pool=null){const ROUNDS=3,PER=10,DUR=[6.5,5.4,4.4][l
 /* ===== ROUND 4: shared canvas helper ===== */
 const cvSetup=(cv,ratio)=>{const W=cv.clientWidth||340,H=Math.round(W*ratio),d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x,W,H}};
 const rrect=(x,X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+const CTA_DEF={standards:['Guard Your Access','Set your standards and protect your peace','guard'],friends:['Guard Your Access','Decide who gets a seat at your table','guard'],boss:['Guard Your Access','Boundaries with grace, at work and at home','guard']};
+const endCta=g=>{const d=CTA_DEF[g]||['Keep growing, Queen','God\'s Access Academy workbooks for this season','academy'];return ctaCard(d[0],d[1],d[2])};
 const endScreen=(o)=>(setTimeout(()=>Snd.win(),50),`<h2>${o.title}</h2><div class="script">${o.line}</div>
  <div class="verse">${o.verse}<small>${o.ref}${o.keys?` · +${o.keys} keys`:''}</small></div>
  ${o.best!=null?`<p class="sub">Best on this phone: ${o.best}</p>`:''}
- ${shareBtn(o.share[0],o.share[1],o.share[2])}${o.cta||''}
+ ${shareBtn(o.share[0],o.share[1],o.share[2])}${o.cta||endCta(o.g)}
  <button class="btn" data-act="replay" data-g="${o.g}">Play again</button>${backBtn()}`);
 const bestOf=(k,v)=>{const b=store.get(k,0);if(v>b)store.set(k,v);return Math.max(b,v)};
 
@@ -1183,7 +1194,7 @@ function proverb(level=0,pool=null){const N=8;if(!pool)pool=fresh('gp',GP,N);con
   $('#gpk').style.display='none';$('#gps').style.display='none';$('#gpo').innerHTML='';$('#gpm').textContent='';
   const last=level===N-1;
   $('#gpr').innerHTML=`<div class="note" style="font-size:17px">${won?(hidden>3?'🔥 Solved early!':'👑 Solved!'):'The crowns ran out, but now you know it.'}</div><div class="verse">“${p[1]}”<small>${p[2]}${k?` · +${k} keys`:''}</small></div>
-   ${last?`${shareBtn('Guess the Proverb','I solved the Proverbs puzzle.','Can you guess them before the letters run out?')}<button class="btn" data-act="replay" data-g="proverb">Play again with new puzzles</button>`:`<button class="btn" id="gpn">Next puzzle</button>`}`;
+   ${last?`${shareBtn('Guess the Proverb','I solved the Proverbs puzzle.','Can you guess them before the letters run out?')}${ctaCard('Wisdom for your season','God\'s Access Academy workbooks','academy')}<button class="btn" data-act="replay" data-g="proverb">Play again with new puzzles</button>`:`<button class="btn" id="gpn">Next puzzle</button>`}`;
   if(!last)$('#gpn').onclick=()=>proverb(level+1,pool);setTimeout(()=>$('#gpr').scrollIntoView({behavior:'smooth',block:'nearest'}),200)};
  const reveal=c=>{if(over||tried.has(c))return;tried.add(c);const b=stage.querySelector(`[data-k="${c}"]`);
   if(letters.has(c)){shown.add(c);if(b)b.classList.add('hit')}else{crowns--;if(b)b.classList.add('miss')}if(b)b.disabled=true;draw();
@@ -1892,7 +1903,7 @@ function kqLevel(idx,heartsIn=null){const w=Math.floor(idx/3),l=idx%3,W=KQ_W[w],
   $('#kqb').style.display='none';$('#kqmode').style.display='none';
   $('#kqq').innerHTML=`<div class="note" style="font-size:17px">${l===2?`👑 ${W.boss} is defeated! World ${w+1} is free.`:'👑 Level complete!'} ${crowns} crowns · +${k} keys</div>
    ${l===2?`<div class="verse">${W.v}<small>${W.r}</small></div>`:''}
-   ${lastAll?`<h2 style="margin-top:8px">The kingdom is yours</h2><div class="script">more than a conqueror</div>${shareBtn('Kingdom Quest','I beat all 4 worlds of Kingdom Quest.','More than a conqueror.')}`:`<button class="btn" id="kqn">${l===2?'On to World '+(w+2):'Next level'}</button>`}
+   ${lastAll?`<h2 style="margin-top:8px">The kingdom is yours</h2><div class="script">more than a conqueror</div>${shareBtn('Kingdom Quest','I beat all 4 worlds of Kingdom Quest.','More than a conqueror.')}${ctaCard('Conquer real life too','God\'s Access Academy workbooks','academy')}`:`<button class="btn" id="kqn">${l===2?'On to World '+(w+2):'Next level'}</button>`}
    <button class="btn ghost" id="kqm" style="margin-top:8px">World map</button>`;
   if(!lastAll)$('#kqn').onclick=()=>kqLevel(idx+1,null);$('#kqm').onclick=kquest;$('#kqq').scrollIntoView({behavior:'smooth',block:'start'})};
  const bg=()=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,W.sky[0]);g.addColorStop(1,W.sky[1]);x.fillStyle=g;x.fillRect(0,0,CW,H);x.save();x.scale(S,S);const px=cam*.35;
@@ -1963,7 +1974,7 @@ function dash(zone=0){const Z=GD_Z[zone],R=rng(zone*41+5),GY=250,LEN=6200+zone*9
  const finish=()=>{state='win';cleanup();Snd.win();const tm=t.toFixed(1),bk='gd_best'+zone,best=store.get(bk,0),nb=!best||t<best;if(nb)store.set(bk,+tm);const k=6+Math.floor(nc/4);addKeys(k);if(zone===2)store.set('dash_done',1);
   $('#gdq').innerHTML=`<div class="note" style="font-size:17px">⚡ ${Z.n} cleared in ${tm}s${nb?' · new best!':` · best ${best}s`} · ${nc} crowns · +${k} keys</div>
    <div class="verse">“Let us run with patience the race that is set before us, looking unto Jesus.”<small>Hebrews 12:1–2</small></div>
-   ${zone<2?`<button class="btn" id="gdn">Next zone: ${GD_Z[zone+1].n}</button>`:`${shareBtn('Glory Dash','I cleared all 3 Glory Dash zones.','Run your race, Queen.')}`}<button class="btn ghost" id="gda" style="margin-top:8px">Run this zone again</button>`;
+   ${zone<2?`<button class="btn" id="gdn">Next zone: ${GD_Z[zone+1].n}</button>`:`${shareBtn('Glory Dash','I cleared all 3 Glory Dash zones.','Run your race, Queen.')}${ctaCard('Run your race in real life','God\'s Access Academy workbooks','academy')}`}<button class="btn ghost" id="gda" style="margin-top:8px">Run this zone again</button>`;
   if(zone<2)$('#gdn').onclick=()=>dash(zone+1);$('#gda').onclick=()=>dash(zone);$('#gdq').scrollIntoView({behavior:'smooth',block:'start'})};
  const inGap=px=>gaps.some(g=>px>g.x+6&&px<g.x+g.w-6);
  const draw=()=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,Z.sky[0]);g.addColorStop(1,Z.sky[1]);x.fillStyle=g;x.fillRect(0,0,CW,H);x.save();x.scale(S,S);
