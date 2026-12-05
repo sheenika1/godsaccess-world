@@ -1,6 +1,6 @@
 {
- "name": "God's Access World",
- "short_name": "GA World",
+ "name": "God's Access Arcade",
+ "short_name": "Arcade",
  "start_url": "./",
  "display": "standalone",
  "background_color": "#171416",

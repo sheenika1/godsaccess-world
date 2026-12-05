@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>God's Access World</title>
+<title>God's Access Arcade</title>
 <meta name="theme-color" content="#321827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GA World">
+<meta name="apple-mobile-web-app-title" content="Arcade">
 <link rel="manifest" href="manifest.json">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="icon" href="icons/icon-192.png">
@@ -232,7 +232,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 </head>
 <body>
 <div class="wrap">
-  <div class="hud"><button class="brand" id="home">God's Access World</button><div class="pill" aria-label="Access keys"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="none" stroke="#E9CF8A" stroke-width="2.4"/><path d="M11 12h11M18 12v4M21 12v3" stroke="#E9CF8A" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keys">0</span></div></div>
+  <div class="hud"><button class="brand" id="home">God's Access Arcade</button><div class="pill" aria-label="Access keys"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="none" stroke="#E9CF8A" stroke-width="2.4"/><path d="M11 12h11M18 12v4M21 12v3" stroke="#E9CF8A" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keys">0</span></div></div>
   <main class="stage" id="stage"></main>
   <p class="fine">Playable preview · the God's Access world is a vision in progress ✨ · designs shown are God's Access originals</p>
 </div>
@@ -278,7 +278,7 @@ const GAMES=[
  {id:'flagtoss',t:'Flag Toss',d:'Red flag or green flag? Throw the dart and catch it early.',img:null,ic:'F'},
  {id:'purpose',t:'Purpose Reveal',d:'Collect 7 keys, break the seal and discover your purpose type.',img:null,ic:'P'},
  {id:'crossroads',t:'Crossroads Run',d:'Pick the right path at every fork before the Old Pattern catches you.',img:null,ic:'X'}];
-function home(){WHERE='home';G.ret=null;G.cat=null;show(`<button class="coverbtn" data-go="story" aria-label="God's Access World: tap to play"><img src="cover.jpg" alt="God's Access World cover: tap to play"></button>
+function home(){WHERE='home';G.ret=null;G.cat=null;show(`<button class="coverbtn" data-go="story" aria-label="God's Access Arcade: tap to play"><img src="cover.jpg" alt="God's Access Arcade cover: tap to play"></button>
  ${G.dailyBonus?`<div class="note" style="font-size:17px">🔥 Day ${store.get('streak',1)} streak! +${G.dailyBonus} bonus keys for coming back.</div>`:''}
  <div class="today" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><button data-go="map"><span>🗺️</span>Map</button><button data-go="crownhub"><span>👑</span>Quests</button><button data-go="spin"><span>🎡</span>Spin</button><button data-go="boutique"><span>🛍️</span>Shop</button><button data-go="rewards"><span>🎁</span>Rewards</button></div>
  ${(()=>{const f=GAMES.find(g=>g.id===FEATURED)||GAMES[0];return `<button class="featbtn" data-go="${f.id}"><span class="fs">⭐</span><span><small>TODAY'S FEATURED GAME · 2× KEYS</small><b>${f.t}</b><small>${f.d}</small></span></button>`})()}
@@ -705,7 +705,7 @@ function micmoment(){const lines=fresh('mic',MIC_BANK,5);let i=0,rec=null;
    rec.start();paint('listening','🎙️ Listening…')}catch(e){karaoke()}};
  const finish=()=>{show(`<h2>You spoke ${lines.length} truths over yourself</h2><div class="script">words have power</div>
   <div class="verse">"Death and life are in the power of the tongue."<small>Proverbs 18:21</small></div>
-  ${shareBtn('I said it out loud',lines[0],'Mic Moment · God\'s Access World')}${ctaCard('Keep speaking life','God\'s Access Academy workbooks help the words stick','academy')}<button class="btn" data-act="replay" data-g="micmoment">New truths</button>${backBtn()}`)};
+  ${shareBtn('I said it out loud',lines[0],'Mic Moment · God\'s Access Arcade')}${ctaCard('Keep speaking life','God\'s Access Academy workbooks help the words stick','academy')}<button class="btn" data-act="replay" data-g="micmoment">New truths</button>${backBtn()}`)};
  stopFn=()=>{try{rec&&rec.abort()}catch(e){}};
  paint()}
 
@@ -777,7 +777,7 @@ function storyCard(eyebrow,big,small,noLogo){const c=document.createElement('can
  if(small){x.fillStyle='#F7C6DE';x.font='500 38px Poppins, sans-serif';wrap(small,'500 38px Poppins, sans-serif',860).forEach((l,i)=>x.fillText(l,540,y+90+i*52))}
  x.fillStyle='#E83D91';x.beginPath();x.roundRect(240,1610,600,110,55);x.fill();x.strokeStyle='#E9CF8A';x.lineWidth=4;x.stroke();
  x.fillStyle='#fff';x.font='600 36px Poppins, sans-serif';x.fillText('PLAY FREE · LINK IN BIO',540,1678);
- x.fillStyle='#E9CF8A';x.font='600 32px Poppins, sans-serif';x.fillText("@GODSACCESS · GOD'S ACCESS WORLD™",540,1800);
+ x.fillStyle='#E9CF8A';x.font='600 32px Poppins, sans-serif';x.fillText("@GODSACCESS · GOD'S ACCESS ARCADE",540,1800);
  try{return c.toDataURL('image/png')}catch(e){return noLogo?'':storyCard(eyebrow,big,small,true)}}
 function showCard(eyebrow,big,small){const url=storyCard(eyebrow,big,small);const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div class="mbox"><img src="${url}" alt="Your story card"><p class="sub" style="margin:10px 0 0">Press and hold the picture to save it, then share it to your story and tag <b>@godsaccess</b> 💕</p><button class="btn" id="mclose">Done</button></div>`;
